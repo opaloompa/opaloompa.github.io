@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-  <meta name="google-site-verification" content="google-site-verification=0QAJGbiqvICHNFeq0qf4vbIvYSE_FVj4xeDTEEnrs9o">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Naufal Rifqi is a product designer in Indonesia shaping digital products across fintech, NGOs, and consumer apps.">
@@ -9,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="portfolio.css?v=theme-emoji">
 </head>
 <body>
   <header class="topbar">
@@ -19,7 +18,7 @@
         <a href="#framework">About</a>
         <a href="Works.html">Projects</a>
         <a href="#contact">Contact</a>
-        <button class="theme" id="themeToggle" type="button" aria-label="Switch to dark theme">☾</button>
+        <button class="theme" id="themeToggle" type="button" aria-label="Switch to dark theme"><span class="theme-emoji icon-moon" aria-hidden="true">🌘</span><span class="theme-emoji icon-sun" aria-hidden="true">🌖</span></button>
         <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
       </div>
     </nav>
@@ -73,15 +72,15 @@
           <span class="section-index">02 / Case studies</span>
         </div>
         <div class="projects">
-          <a class="project reveal" href="PAS Cash by Superbank.html">
+          <a class="project reveal" href="pas-cash-superbank.html">
             <div class="project-art" aria-hidden="true"><img src="assets/Thumbnail_PAS-by-superbank.png" alt="" loading="lazy"></div>
             <div class="project-body"><div class="tags"><span class="tag">Fintech</span><span class="tag">UX design</span></div><h3>PAS by Superbank</h3><p>Embedded borrowing across Superbank, Grab, and OVO, with flexible repayment dates and clear upfront costs.</p><div class="project-foot"><span>Q1 2024 · UX Designer</span><span>2.10% gross NPL · 2025</span></div></div>
           </a>
-          <a class="project reveal" href="OVO Nabung by Superbank.html">
+          <a class="project reveal" href="ovo-nabung-superbank.html">
             <div class="project-art" aria-hidden="true"><img src="assets/Thumbnail_OVO-Nabung.png" alt="" loading="lazy"></div>
             <div class="project-body"><div class="tags"><span class="tag">Fintech</span><span class="tag">UX design</span></div><h3>OVO Nabung</h3><p>Bringing high-yield savings into the OVO ecosystem, with connected spending in Superbank.</p><div class="project-foot"><span>Q4 2024 · UX Designer</span><span class="arrow">↗</span></div></div>
           </a>
-          <a class="project reveal" href="BTN Tunas.html">
+          <a class="project reveal" href="btn-tunas-msme-loan.html">
             <div class="project-art" aria-hidden="true"><img src="assets/Thumbnail_BTN-Tunas.png" alt="" loading="lazy"></div>
             <div class="project-body"><div class="tags"><span class="tag">Fintech</span><span class="tag">Concept</span></div><h3>BTN Tunas</h3><p>A concept proposal for flexible financial assistance designed around Indonesian small businesses.</p><div class="project-foot"><span>2020 · Mobile app</span><span class="arrow">↗</span></div></div>
           </a>
@@ -100,7 +99,7 @@
           <a class="article-card reveal visible" href="https://opaloompa.substack.com/p/between-two-worlds-running-coffee" target="_blank" rel="noopener noreferrer">
             <div class="article-card-copy">
               <span class="article-label">Substack · Product &amp; marketing</span>
-              <h3>Between Two Worlds: Running Coffee Shop Campaigns and Building Digital Product</h3>
+              <h3>Between Two Worlds: Running Coffee Shop Campaigns &amp; Building Digital Product</h3>
               <p>From observing people come and go through a coffee shop door, to building a frictionless digital product.</p>
             </div>
             <span class="article-arrow" aria-hidden="true">↗</span>
@@ -163,7 +162,7 @@
     if (savedTheme === 'dark' || savedTheme === 'light') root.dataset.theme = savedTheme;
     function syncThemeButton() {
       const dark = root.dataset.theme === 'dark';
-      themeToggle.textContent = dark ? '☀' : '☾';
+
       themeToggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     }
     syncThemeButton();
