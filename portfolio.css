@@ -609,6 +609,43 @@ button:focus-visible, a:focus-visible {
   border-color: var(--accent);
 }
 
+.projects .project-coming {
+  cursor: default;
+}
+
+.projects .project-coming .project-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, .2);
+}
+
+.projects .project-coming:hover,
+.projects .project-coming:focus-visible,
+.projects .project-coming.reveal:hover,
+.projects .project-coming.reveal:focus-visible {
+  transform: none;
+  border-color: var(--border);
+}
+
+.coming-soon {
+  position: absolute;
+  z-index: 2;
+  top: .75rem;
+  right: .75rem;
+  padding: .45rem .8rem;
+  border: 2px dashed #f0b900;
+  border-radius: 999px;
+  background: #fff3b0;
+  color: #080808;
+  font-size: .8rem;
+  font-weight: 900;
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+  transform: rotate(3deg) scale(.95);
+}
+
 .projects .project-art {
   aspect-ratio: 16/9;
   position: relative;
