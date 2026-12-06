@@ -123,33 +123,38 @@ button:focus-visible, a:focus-visible {
 }
 
 .theme {
-  display: inline-grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  width: 84px;
+  height: 44px;
+  padding: 4px;
   border: 1px solid var(--border);
-  background: var(--cream);
+  background: #eeeae1;
   color: var(--ink);
-  border-radius: 50%;
+  border-radius: 999px;
   cursor: pointer;
-  font-size: 1.05rem;
-  transition: transform .3s ease, background-color .3s ease, color .3s ease, border-color .3s ease;
+  font-size: 1rem;
+  box-shadow: 0 5px 14px rgba(35, 32, 27, .08);
+  transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
 }
 .theme-emoji {
-  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
   line-height: 1;
-  transform-origin: center;
+  border-radius: 50%;
+  transition: background-color .25s ease, color .25s ease, transform .25s ease;
 }
 [data-theme="light"] .theme .icon-sun,
-[data-theme="dark"] .theme .icon-moon { display: none; }
-.theme:hover { transform: rotate(14deg) scale(1.06); }
-.theme:active { transform: rotate(-12deg) scale(.92); }
-.theme.is-switching { animation: theme-switch .55s cubic-bezier(.2,.75,.25,1); }
-@keyframes theme-switch {
-  0% { transform: rotate(0) scale(1); }
-  45% { transform: rotate(190deg) scale(1.16); }
-  100% { transform: rotate(360deg) scale(1); }
-}
+[data-theme="dark"] .theme .icon-moon { background: #171715; color: #f5f2eb; }
+[data-theme="dark"] .theme { background: #2b2925; }
+.theme:hover .theme-emoji { transform: scale(1.06); }
+.theme:active .theme-emoji { transform: scale(.94); }
+.theme.is-switching .theme-emoji { animation: theme-select .35s ease; }
+@keyframes theme-select { 50% { transform: scale(.86); } }
 
 .mobile-menu {
   display: none;
@@ -631,9 +636,13 @@ button:focus-visible, a:focus-visible {
 
 .coming-soon {
   position: absolute;
-  z-index: 2;
+  z-index: 30;
   top: .75rem;
   right: .75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
   padding: .45rem .8rem;
   border: 2px dashed #f0b900;
   border-radius: 999px;
@@ -1416,8 +1425,12 @@ button:focus-visible, a:focus-visible {
     display: none;
   }
   .theme {
-    width: 36px;
-    height: 36px;
+    width: 78px;
+    height: 42px;
+  }
+  .theme-emoji {
+    width: 32px;
+    height: 32px;
   }
   .hero h1 {
     font-size: clamp(3.8rem, 18vw, 6rem);
