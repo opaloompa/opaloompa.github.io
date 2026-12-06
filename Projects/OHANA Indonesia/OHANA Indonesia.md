@@ -44,14 +44,18 @@ Since this is my first time working with a nonprofit focused on disability right
 
 ## Key Results
 
-# 11%
+### Average session duration
 
-Returning Customer After Launch
+4 minutes 5 seconds, up 7.4% compared with the previous year.
 
-# Organic Visitors
+### Website traffic
 
-People come from direct Google Search
+Year-to-date total traffic increased 106.2% in 2026.
 
-# 1.9
+### Form submissions
 
-Average page session per visit
+Form submissions increased 63% compared with 2025. The project report describes this as a sign of increased audience awareness.
+
+# Reflection
+
+Designing an accessible website meant considering a wide range of disability-related needs while aligning with WCAG standards. I also learned that complex language can confuse visitors and contribute to drop-off, as the previous site showed. Keeping the platform useful requires ongoing improvement and collaboration with stakeholders to respond to users’ needs.

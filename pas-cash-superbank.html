@@ -56,15 +56,11 @@
       <a class="back" href="Works.html">← Back to Works</a>
       
       <header class="case-head">
-        <div class="eyebrow">UX Designer · Selected work</div>
-        <h1>PAS Cash by Superbank: Empowering Financial Flexibility</h1>
-        <p class="case-intro">Designing an embedded lending experience with flexible repayment and clearer borrowing costs.</p>
+        <div class="eyebrow">Digital lending · Superbank</div>
+        <h1>PAS Cash by Superbank</h1>
+        <p class="case-intro">Making digital borrowing easier to understand and adapt to a borrower’s cash flow.</p>
         
         <div class="meta">
-          <div class="meta-item">
-            <span class="meta-label">Role</span>
-            <span class="meta-value">UX Designer</span>
-          </div>
           <div class="meta-item">
             <span class="meta-label">Timeline</span>
             <span class="meta-value">Q1 2024</span>
@@ -79,12 +75,33 @@
       <div class="case-cover">
         <img src="assets/Thumbnail_PAS-by-superbank.png" alt="PAS project cover">
       </div><div class="case-body-layout">
-<nav class="case-section-nav" aria-label="Project sections"><span class="case-outline-title">On this page</span><a href="#context">Context</a><a href="#users">Users</a><a href="#access">Access</a><a href="#borrowing">Borrowing</a><a href="#repayment">Repayment</a><a href="#impact">Impact</a><a href="#reflection">Learnings</a></nav>
+<nav class="case-section-nav" aria-label="Project sections"><span class="case-outline-title">On this page</span><a href="#responsibilities">My responsibilities</a><a href="#context">Context</a><a href="#problem">Problem</a><a href="#decisions">Key decisions</a><a href="#solution">Solution</a><a href="#impact">Outcome</a><a href="#reflection">Reflection</a></nav>
 
       <article class="case-content">
+        <section class="case-section reveal" id="responsibilities">
+          <h2>My responsibilities</h2>
+          <ol>
+            <li><strong>Superbank in-app experience (direct ownership):</strong> Designed the core product flows from disbursement through loan details and repayment. The onboarding team supported the user sign-up process.</li>
+            <li><strong>Design-system governance for lending:</strong> Documented rules for using Superbank’s design system and local components across PAS and lending, including when a one-off component was justified. Using fewer one-off components made developer handoff easier and reduced development time.</li>
+            <li><strong>Cross-stream collaboration (co-creation):</strong> Worked with Superbank onboarding, OVO, and Grab teams to connect loan onboarding across the ecosystem. Existing partner-user data supported a simpler sign-up flow.</li>
+            <li><strong>User testing:</strong> Ran testing on the disbursement process to assess fee transparency. The project source does not include the findings.</li>
+          </ol>
+        </section>
         <section class="case-section reveal" id="context">
           <h2>Embedded lending addressed rigid repayment and unclear costs</h2>
           <p>PAS Cash (Pinjaman Atur Sendiri) is an unsecured digital loan product developed by Superbank and integrated into ecosystem apps including Grab and OVO. The project addressed rigid repayment schedules, complex applications, and limited fee transparency.</p>
+        </section>
+
+        <section class="case-section reveal" id="problem">
+          <h2>Borrowing had to work around real cash flow</h2>
+          <p>The project source identifies three problems: fixed due dates that may not match income, unclear fees when disbursed amounts differ from expectations, and lengthy applications that repeat document requests.</p>
+        </section>
+
+        <section class="case-section reveal" id="decisions">
+          <h2>Give borrowers control over timing and cost clarity</h2>
+          <p><strong>Adapt the date to cash flow:</strong> I designed for users to choose a preferred repayment date instead of relying on a fixed schedule. This supports different income cycles; adding choice also makes it important to keep the date and repayment terms clear.</p>
+          <p><strong>Make cost differences visible:</strong> I tested the disbursement experience for fee transparency and structured the pre-confirmation summary to separate the amount disbursed from total repayment, with contextual explanations. The project source does not include test findings or a measured design-level outcome.</p>
+          <p><strong>Use shared components by default:</strong> I documented when to use Superbank design-system components and when a custom lending component was warranted. This limited one-off components and eased handoff, while keeping custom UI for cases where existing components did not fit.</p>
         </section>
 
         <section class="case-section reveal" id="users">
@@ -92,7 +109,7 @@
           <p>The work considered gig economy workers with variable income, micro-merchants managing daily cash flow, and digital-native professionals who can face mid-month shortfalls. Their needs informed mobile-first interactions, visible balances, and repayment schedules that can match income timing.</p>
         </section>
 
-        <section class="case-section reveal" id="access">
+        <section class="case-section reveal" id="solution">
           <h2>Contextual entry points made PAS easier to discover</h2>
           <p>New-to-bank users can discover PAS during onboarding and choose to opt in then or later. A home-screen widget and contextual entry points in partner apps make the offer easier to find without relying on intrusive pop-ups. The language emphasizes flexibility and clear costs.</p>
           <div class="case-gallery">
@@ -122,27 +139,23 @@
         </section>
 
         <section class="case-section reveal" id="impact">
-          <h2>Reported lending and portfolio impact</h2>
-          <p>The project brief reports a 2.10% gross NPL in 2025, down from 3.80% in 2023; 4 million+ active users across PAS and the GROVO ecosystem integration; and Rp6.2 trillion in gross loan disbursements, up from Rp2.92 trillion.</p>
+          <h2>Business and product context reported in the project brief</h2>
+          <p>Per the project source, PAS and its GROVO ecosystem integration had 4M+ active users and Rp6.2 trillion in gross disbursements, up from Rp2.92 trillion. These are business/product results, not outcomes attributed to my design. The source describes fee-transparency testing but does not report its findings or a measured design-level outcome.</p>
           
           <div class="stats">
             <div class="stat">
-              <strong>2.10%</strong>
-              <span>gross NPL in 2025</span>
-            </div>
-            <div class="stat">
               <strong>+4M</strong>
-              <span>active users reported</span>
+              <span>active users · business/product context</span>
             </div>
             <div class="stat">
               <strong>Rp6.2T</strong>
-              <span>gross loan disbursements</span>
+              <span>gross loan disbursements · business/product context</span>
             </div>
           </div>
         </section>
 
         <section class="case-section reveal" id="reflection">
-          <h2>Balancing transparency with clarity</h2>
+          <h2>Reflection: transparency needs a clear hierarchy</h2>
           <p>Showing costs upfront can build trust, while too many financial figures can overwhelm users. Contextual placement and flexible repayment can support both access and risk reduction; transparency still needs a clear visual hierarchy.</p>
         </section>
       </article>
@@ -151,12 +164,8 @@
       <!-- Case Navigation -->
       <nav class="next">
         <a href="ovo-nabung-superbank.html">
-          <small>← Previous project</small>
-          <strong>OVO Nabung by Superbank</strong><img class="next-thumb" src="assets/Thumbnail_OVO-Nabung.png" alt="" loading="lazy"><span class="next-description">Connecting OVO payments with Superbank savings through a joined-up digital banking experience.</span>
-        </a>
-        <a href="btn-tunas-msme-loan.html" style="text-align: right;">
           <small>Next project →</small>
-          <strong>BTN Tunas</strong><img class="next-thumb" src="assets/Thumbnail_BTN-Tunas.png" alt="" loading="lazy"><span class="next-description">A concept proposal for flexible financial assistance designed around Indonesian small businesses.</span>
+          <strong>OVO Nabung by Superbank</strong><img class="next-thumb" src="assets/Thumbnail_OVO-Nabung.png" alt="" loading="lazy"><span class="next-description">Connecting OVO payments with Superbank savings through a joined-up digital banking experience.</span>
         </a>
       </nav>
     </main>

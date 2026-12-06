@@ -1,136 +1,110 @@
-# PAS Cash by Superbank: Empowering Financial Flexibility
+---
+title: PAS Cash by Superbank
+description: Designing flexible digital borrowing with clear costs and repayment management.
+tags:
+  - UX Design
+  - UX Research
+---
+# PAS Cash by Superbank
 
-Roles: UX Designer
-Tags: UX Design, UX Research
-Timeline: Q1 2024
+Tags: UX Design, UX Research  
+Timeline: Q1 2024  
 Collaborators: 1 UX Writer, 2 UX Designers, 2 Project Managers
-Status: New
 
 ![PAS Cash by Superbank thumbnail and cover](../../assets/Thumbnail_PAS-by-superbank.png)
 
-# Project Overview
+## Overview
 
-**PAS Cash** (Pinjaman Atur Sendiri) is an unsecured digital loan product developed by **Superbank.** The project tackled systemic pain points in Indonesia's digital lending market, where users often faced **rigid repayment structures, complex application processes, and limited fee transparency.**
+PAS Cash (Pinjaman Atur Sendiri) is an unsecured digital loan product developed by Superbank and integrated with ecosystem apps including Grab and OVO. It was designed to make borrowing more flexible and clearer about costs.
 
-Through an **embedded banking** strategy, PAS Cash was integrated directly into widely used ecosystem applications, including **Grab** and **OVO** [PAS Cash, Kolaborasi]. This approach turned digital borrowing from an intimidating external process into a transparent, user-controlled tool embedded in users' daily digital routines.
+The work addressed rigid repayment dates, opaque pricing, and application fatigue. The experience connected discovery and onboarding with loan selection, disbursement, and ongoing repayment management.
 
-# Business Impact vs. UX Metrics
+## My responsibilities
 
-Superbank’s growth was driven by a dual-track ecosystem strategy. Innovative savings features, including *OVO Nabung* and *Celengan*, increased deposits, while **PAS Cash remained the primary driver of credit expansion and asset utilization.**
+1. **Superbank in-app experience (direct ownership):** Designed the core product flows from disbursement through loan details and repayment. The onboarding team supported the user sign-up process.
+2. **Design-system governance for lending:** Documented the rules for using Superbank’s design system and local components across PAS and the lending product, including when a one-off component was justified. Using fewer one-off components made developer handoff easier and reduced development time.
+3. **Cross-stream collaboration (co-creation):** Worked with the Superbank onboarding team, OVO, and Grab to connect loan onboarding across the ecosystem. Existing partner-user data supported a simpler sign-up flow.
+4. **User testing:** Ran user testing on the disbursement process to assess whether users understood the fees. The project source does not include the findings.
 
-We evaluated these design interventions using both user experience (UX) and business key performance indicators (KPIs).
+## Context
 
----
+The project considered three user groups across the Grab and OVO ecosystems:
 
-# User Segmentation
+- **Gig economy workers:** Variable daily or weekly income can make fixed repayment dates difficult to manage.
+- **Micro-merchants:** Daily cash flow and inventory needs can change quickly.
+- **Digital-native professionals:** A steady salary can still leave people short of cash before payday.
 
-To design an intuitive financial product, we identified and analyzed three key user segments across the Grab and OVO ecosystems. These groups represent a large population of *underbanked* people in Indonesia who have digital transaction histories but limited access to traditional banking credit.
+## Problem
 
-| **Gig Economy Workers (Independent Drivers & Delivery Partners)** | **Micro-Merchants & MSMEs (Food & Retail Vendors)** | **Digital-Native Professionals (Gen Z & Early Millennials)** |
-| --- | --- | --- |
-|   • Profile: Active ride-hailing drivers and delivery partners who rely heavily on daily or weekly platform incentives.
-  • Financial Behavior: Financial inflows are fluid and variable rather than fixed monthly salaries. This group requires rapid access to short-term capital for vehicle maintenance, fuel, or urgent family needs.
-  • UX Focus: Mobile-first, highly efficient interfaces optimized for on-the-go interactions with minimal data input. |   • Profile: Small business owners operating via digital merchant applications (e.g., GrabFood, GrabMart).
-• Financial Behavior: High frequency of daily cash turnarounds but frequently hindered by sudden inventory shortages or seasonal supply demands. They need a predictable, recurring credit facility rather than single-use loans.
-• UX Focus: Clear transaction dashboards displaying real-time available balances and direct options for revolving credit withdrawal. |   **• Profile:** Salaried corporate employees who use digital wallets as their primary payment method for lifestyle, bills, and daily transportation.
-  • **Financial Behavior:** Steady monthly income but highly susceptible to mid-month cash constraints due to emergency expenses or life milestones.
-  • **UX Focus:** Modern visual design, transparent digital documentation, and automated scheduling that matches their specific corporate paydays. |
+The project source identified three problems in digital lending:
 
-# Problem Statement
+1. **Rigid repayment schedules:** Fixed deadlines may not align with a borrower’s payday or income cycle.
+2. **Unclear costs:** Users could be unsure why the amount disbursed differed from what they expected.
+3. **Application fatigue:** Repeated documents, long forms, and verification delays made applications feel burdensome.
 
-User research and market analysis identified three key pain points in Indonesia’s traditional digital lending platforms:
+## Key decisions
 
-1. **Rigid Payment Schedules:** Most digital lending apps set fixed repayment deadlines. When a deadline doesn’t align with a borrower’s payday, it can create financial strain and increase the risk of repayment difficulties.
-2. **Opaque Pricing Structures:** Users were often anxious about hidden administrative fees when the amount disbursed was lower than expected, with no clear explanation.
-3. **Application Fatigue:** Traditional applications required repeated document submissions, lengthy forms, and long verification periods, leading to high registration drop-off rates.
+### Let borrowers choose a repayment date
 
----
+I designed the borrowing flow so users could choose a preferred repayment date instead of relying only on a fixed schedule. The source connects this choice to varied cash-flow timing. Adding choice also makes it important to keep the date and repayment terms easy to understand.
 
-# Approach
+### Make borrowing costs clear before confirmation
 
-## The Discovery
+I tested the disbursement flow for fee transparency and designed a pre-confirmation summary that separates the amount disbursed from the total repayment amount, with contextual explanations. The source does not report the test findings or a measured design-level outcome.
 
-<img src="/Projects/PAS by Superbank/PAS Cash - Discovery Nudge.png" />
+### Use shared components by default
 
-<img src="/Projects/PAS by Superbank/PAS Cash - ETB Application.png" />
+I documented when lending screens should use existing Superbank design-system components and when a custom component was warranted. This reduced one-off components and made developer handoff easier, while retaining custom UI where existing components did not fit.
 
+## Solution
 
-**The UX Solution** 
+### Discovery and access
 
-New-to-Bank users can discover the PAS offering during onboarding and choose to opt in immediately or later.
+New-to-bank users could find PAS during onboarding and choose to opt in then or later. A home-screen widget and contextual entry points in Grab and OVO made the offer discoverable without relying on intrusive pop-ups.
 
-Instead of intrusive pop-up banners, we integrated PAS directly into the Superbank home screen as a clean, minimal widget.
+![PAS Cash discovery prompt](./PAS%20Cash%20-%20Discovery%20Nudge.png)
 
-<img src="/Projects/PAS by Superbank/PAS Cash - Integration in OVO.png" />
+![PAS Cash application flow for existing customers](./PAS%20Cash%20-%20ETB%20Application.png)
 
-**Ecosystem Synergy**
+![PAS Cash entry point in OVO](./PAS%20Cash%20-%20Integration%20in%20OVO.png)
 
-We also added small, contextual entry points within partner apps like Grab and OVO, such as a "Need extra cash?" shortcut near the digital wallet screen.
+### Borrowing and cost review
 
-**Copywriting Tone**
+An interactive slider let users choose a loan amount and preferred repayment date. Daily interest updated as the amount changed. Before confirmation, the cost summary separated the amount disbursed from the total repayment amount and used contextual explanations for terms.
 
-We kept the language simple and friendly, with a strong emphasis on flexibility and no hidden fees.
+![PAS Cash disbursement and amount selection](./PAS%20Cash%20Disbursement.png)
 
-## Borrowing Experience
+![PAS Cash repayment date selection](./PAS%20Cash%20-%20Change%20Due%20Date.png)
 
-### **The Interactive Customization Slider**
+### Repayment management
 
-Rather than limiting users to fixed multi-month payment structures, the interface introduced an interactive slider mechanic.
+The dashboard prioritized remaining balance and the next payment. Reminder cards appeared closer to the due date, and borrowers could repay individual loans early.
 
-- **UX Solution:** Users can adjust the slider to select precise loan amounts and **manually designate their preferred repayment date** to match their cash flow.
-- **Micro-interaction:** The interface dynamically computes and displays daily interest calculations in real-time as the slider moves, providing immediate financial clarity.
+![PAS Cash repayment dashboard](./Dashboard%20State.png)
 
-<img src="/Projects/PAS by Superbank/PAS Cash Disbursement.png" />
+![Repaying an individual PAS Cash loan](./Individual%20Repayment.png)
 
-<img src="/Projects/PAS by Superbank/PAS Cash - Change Due Date.png" />
+![Managing multiple PAS Cash repayments](./Multiple%20Repayment.png)
 
-### **Upfront Cost Breakdowns**
+## Impact and outcomes
 
-To mitigate user distrust regarding hidden platform fees, the team designed a structured, card-based summary page prior to the final loan confirmation step.
+### Business/product context
 
-- **UX Solution:** The UI establishes a strict visual hierarchy separating the "Disbursed Amount" from the "Total Repayment Amount." Complex text terms were replaced with clear, contextual tooltips.
+Per the project source:
 
-## Repayment
+- **4M+ active users** across PAS and the GROVO ecosystem integration.
+- **Rp6.2 trillion** in gross loan disbursements, up from Rp2.92 trillion.
 
-After disbursement, help users manage repayments confidently without feeling overwhelmed.
+These product-level figures are not attributed to my design work.
 
-<img src="/Projects/PAS by Superbank/Dashboard State.png" />
+### Design-level outcome
 
-### **Clear Hierarchy**
+I tested the disbursement flow to evaluate fee transparency. The project source does not document the findings or another measured design-level outcome.
 
-The page highlights only three critical pieces of information: **Total Remaining Balance**, **Next Payment Amount, and Remaining loan repayment.**
+## Reflection
 
-### Dynamic Reminders
+The project reinforced the need to balance transparency with a clear information hierarchy. Showing costs before confirmation can address uncertainty, while too many dense financial details can overwhelm borrowers. The source frames flexible repayment and contextual ecosystem access as important product choices, but does not provide a causal evaluation of their effect on repayment or conversion.
 
-Instead of using harsh text alerts or an intrusive interface, dynamic cards were introduced so users wouldn’t receive spammy notifications until seven days before a payment was due. This helps users feel at ease while politely reminding them of their repayment obligations.
+## Next project
 
-<img src="/Projects/PAS by Superbank/Individual Repayment.png">
-<img src="/Projects/PAS by Superbank/Multiple Repayment.png">
-
-</img>
-
-We also give users the flexibility to repay individual loans early. They can choose which loan to pay off first, reducing their total outstanding balance by the due date according to their preferences.
-
----
-
-# Impact
-
-## 2.10% Gross NPL
-
-in 2025, down from 3.80% in 2023
-
-## +4 Million
-
-Active users from PAS and its integration with the GROVO ecosystem
-
-## Rp6.2 Trillion
-
-Total gross loan disbursements, up from Rp2.92 trillion
-
----
-
-# What I Learned
-
-Designing PAS by Superbank taught us that the success of a financial product depends on balancing user psychology with ecosystem integration. While transparency is vital, we discovered a clear boundary: displaying all applicable fees upfront did not deter users; instead, it built strong institutional trust and encouraged repeated use of the credit limit. However, there is a fine line between being transparent and becoming overwhelming. Indonesian users can experience cognitive fatigue when presented with too many dense financial figures at once. Bridging this gap—delivering complete transparency without causing information overload—remains an ongoing design challenge that requires continual visual simplification.
-
-From a strategic standpoint, we validated that user autonomy and contextual placement are key drivers of growth and risk reduction. Integrating our lending service directly into the Grab and OVO networks allowed us to meet users at their exact point of need, reducing friction and naturally increasing conversions. More importantly, giving users the flexibility to align their repayment dates with their actual income streams proved to be a mutually beneficial design choice. This approach significantly reduced default rates, protecting the bank’s asset quality while giving users a stress-free experience that respects their real-life financial cycles.
+[OVO Nabung by Superbank](../OVO%20Nabung%20by%20Superbank/OVO%20Nabung%20by%20Superbank%203ee243a6f40c803d982ada4ada31e922.md)
