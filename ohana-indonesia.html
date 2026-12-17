@@ -18,22 +18,22 @@
   <title>OHANA Indonesia Website Design Case Study | Naufal Rifqi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="portfolio.css?v=theme-emoji">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portfolio.css?v=live-redesign">
 </head>
 <body>
   <header class="topbar">
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="logo" href="index.html">Naufal<b>.</b></a>
       <div class="navlinks">
-        <a href="index.html#framework">About</a><a href="Works.html">Projects</a><a href="index.html#contact">Contact</a>
+        <a href="index.html#about">About</a><a href="Works.html">Work</a><a href="index.html#contact">Contact</a>
         <button class="theme" id="themeToggle" type="button" aria-label="Switch to dark theme"><span class="theme-emoji icon-sun" aria-hidden="true">🌖</span><span class="theme-emoji icon-moon" aria-hidden="true">🌘</span></button>
         <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </nav>
   </header>
   <div class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
-    <a href="index.html#framework">About</a><a href="Works.html">Projects</a><a href="index.html#contact">Contact</a>
+    <a href="index.html#about">About</a><a href="Works.html">Work</a><a href="index.html#contact">Contact</a>
   </div>
 
   <main class="wrap case-page">
@@ -156,53 +156,6 @@
       element.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
       element.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
     });
-
-
-
-      let enlargedFigure = null;
-      function closeEnlargedFigure() {
-        if (!enlargedFigure) return;
-        const image = enlargedFigure.querySelector('img');
-        enlargedFigure.classList.remove('is-enlarged');
-        image.setAttribute('aria-expanded', 'false');
-        enlargedFigure.querySelector('.image-enlarger-close')?.remove();
-        image.focus();
-        enlargedFigure = null;
-      }
-      document.querySelectorAll('.case-gallery .case-visual img').forEach(image => {
-        image.tabIndex = 0;
-        image.setAttribute('role', 'button');
-        image.setAttribute('aria-expanded', 'false');
-        image.setAttribute('aria-label', `Enlarge image: ${image.alt || 'project image'}`);
-        image.addEventListener('click', () => {
-          const figure = image.closest('.case-visual');
-          if (enlargedFigure === figure) {
-            closeEnlargedFigure();
-            return;
-          }
-          closeEnlargedFigure();
-          enlargedFigure = figure;
-          figure.classList.add('is-enlarged');
-          image.setAttribute('aria-expanded', 'true');
-          const closeButton = document.createElement('button');
-          closeButton.type = 'button';
-          closeButton.className = 'image-enlarger-close';
-          closeButton.setAttribute('aria-label', 'Close enlarged image');
-          closeButton.textContent = '×';
-          closeButton.addEventListener('click', closeEnlargedFigure);
-          figure.append(closeButton);
-          closeButton.focus();
-        });
-        image.addEventListener('keydown', event => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            image.click();
-          }
-        });
-      });
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') closeEnlargedFigure();
-      });
     </script>
 
 <script>
@@ -241,5 +194,6 @@
     queueUpdate();
   })();
 </script>
+<script src="image-zoom.js" defer></script>
 </body>
 </html>
