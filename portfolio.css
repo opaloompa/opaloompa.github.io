@@ -1734,11 +1734,24 @@ body { letter-spacing: 0; line-height: 1.55; }
 }
 
 
-/* Keep every project entry aligned to the same reading column on Works. */
+/* The Works listing becomes a balanced two-column grid above mobile width. */
+.projects.tunnel-projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(2.5rem, 5vw, 5rem) clamp(1.25rem, 3vw, 3rem);
+  perspective: 1600px;
+}
 .projects.tunnel-projects .project,
 .projects.tunnel-projects .project:nth-child(even) {
+  display: block;
   width: 100%;
   max-width: 100%;
+  align-self: start;
+}
+.projects.tunnel-projects .project-art { aspect-ratio: 1.35 / 1; }
+@media (max-width: 767px) {
+  .projects.tunnel-projects { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Keep the subpage navigation aligned with the current homepage header. */
