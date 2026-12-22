@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="../../Design-System/tokens.css">
+  <style>
+    html,body{margin:0;min-height:100%;background:transparent;color:var(--ink);font-family:var(--secondary-font);color-scheme:light}
+    html[data-theme="dark"]{color-scheme:dark}
+    body{overflow-x:hidden}
+    .pas-billing{padding:36px 0;display:grid;justify-items:center;gap:24px}
+    .pas-billing__tabs{display:flex;flex-wrap:nowrap;width:min(100%,680px);gap:8px}
+    .pas-billing__tab{flex:1 1 0;min-width:0;min-height:42px;padding:8px 6px;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--ink);font:600 clamp(.58rem,2vw,.9rem)/1.2 var(--secondary-font);white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+    .pas-billing__tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+    .pas-billing__tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .pas-billing__screen{display:block;width:min(100%,360px);height:auto;border-radius:16px;transition:opacity .2s ease}
+    .pas-billing__screen.is-changing{opacity:0}
+    @media(max-width:400px){.pas-billing__tabs{gap:4px}.pas-billing__tab{font-size:.56rem;padding-inline:2px;letter-spacing:-.02em}}
+    @media(prefers-reduced-motion:reduce){.pas-billing__tab,.pas-billing__screen{transition:none}}
+  </style>
+</head>
+<body>
+  <main class="pas-billing" aria-label="Pinjaman Atur Sendiri billing states">
+    <div class="pas-billing__tabs" role="tablist" aria-label="Billing state">
+      <button class="pas-billing__tab" type="button" role="tab" aria-selected="true" aria-controls="billing-screen" tabindex="0" data-state="0">Not Generated</button>
+      <button class="pas-billing__tab" type="button" role="tab" aria-selected="false" aria-controls="billing-screen" tabindex="-1" data-state="1">Before Due Date</button>
+      <button class="pas-billing__tab" type="button" role="tab" aria-selected="false" aria-controls="billing-screen" tabindex="-1" data-state="2">D-7 Due Date</button>
+      <button class="pas-billing__tab" type="button" role="tab" aria-selected="false" aria-controls="billing-screen" tabindex="-1" data-state="3">D-1 Due Date</button>
+    </div>
+    <img class="pas-billing__screen" id="billing-screen" src="Dashboard repayment state/1. Dashboard - Billing not generated.svg" alt="Pinjaman Atur Sendiri dashboard, billing not generated state" width="360" height="650">
+  </main>
+  <script>
+    window.addEventListener('message',event=>{
+      if(event.source!==window.parent||event.data?.type!=='PAS_THEME')return;
+      document.documentElement.dataset.theme=event.data.theme==='dark'?'dark':'light';
+    });
+    const states=[
+      {src:'Dashboard repayment state/1. Dashboard - Billing not generated.svg',alt:'Pinjaman Atur Sendiri dashboard, billing not generated state'},
+      {src:'Dashboard repayment state/2. Dashboard - before due.svg',alt:'Pinjaman Atur Sendiri dashboard, before due date state'},
+      {src:'Dashboard repayment state/3. Dashboard - D-7 Due.svg',alt:'Pinjaman Atur Sendiri dashboard, seven days before due date state'},
+      {src:'Dashboard repayment state/4. Dashboard - D-1 Due.svg',alt:'Pinjaman Atur Sendiri dashboard, one day before due date state'}
+    ];
+    const tabs=[...document.querySelectorAll('[role="tab"]')];
+    const screen=document.querySelector('#billing-screen');
+    function selectState(index,focus=false){
+      tabs.forEach((tab,i)=>{const selected=i===index;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1});
+      if(focus)tabs[index].focus();
+      screen.classList.add('is-changing');
+      window.setTimeout(()=>{screen.src=states[index].src;screen.alt=states[index].alt;screen.classList.remove('is-changing')},140);
+    }
+    tabs.forEach((tab,index)=>{
+      tab.addEventListener('click',()=>selectState(index));
+      tab.addEventListener('keydown',event=>{
+        const next=event.key==='ArrowRight'?(index+1)%tabs.length:event.key==='ArrowLeft'?(index-1+tabs.length)%tabs.length:event.key==='Home'?0:event.key==='End'?tabs.length-1:null;
+        if(next!==null){event.preventDefault();selectState(next,true)}
+      });
+    });
+  </script>
+</body>
+</html>

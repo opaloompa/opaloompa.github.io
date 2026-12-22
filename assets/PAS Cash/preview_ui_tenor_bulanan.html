@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview UI Tenor Bulanan</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Strictly transparent outer canvas for seamless iframe embedding */
+    html,
+    body,
+    .outer-transparent-wrap {
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Custom slider: dark teal active track (#003638) + lime green thumb (#A3E635) */
+    input[type="range"].tenor-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      outline: none;
+      cursor: pointer;
+      touch-action: pan-y;
+      background: linear-gradient(
+        to right,
+        #003638 0%,
+        #003638 100%,
+        #E5E7EB 100%,
+        #E5E7EB 100%
+      );
+    }
+
+    input[type="range"].tenor-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #A3E635;
+      border: 3px solid #003638;
+      box-shadow: 0 1px 3px rgba(0, 31, 32, 0.25);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"].tenor-slider::-webkit-slider-thumb:active {
+      transform: scale(1.06);
+    }
+
+    input[type="range"].tenor-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #A3E635;
+      border: 3px solid #003638;
+      box-shadow: 0 1px 3px rgba(0, 31, 32, 0.25);
+      cursor: pointer;
+    }
+
+    /* Soft elevation for summary card */
+    .summary-card {
+      box-shadow: 0 6px 20px rgba(0, 31, 32, 0.05);
+    }
+
+    /* Smooth accordion transition */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows 0.2s ease;
+    }
+    .accordion-content.collapsed {
+      grid-template-rows: 0fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    /* Ticket-style voucher notches matching white card surface */
+    .voucher-ticket {
+      position: relative;
+      border: 1px solid #E5E7EB;
+      border-radius: 12px;
+      background: #FFFFFF;
+    }
+    .voucher-ticket:hover {
+      background: #FAFAFA;
+    }
+    .voucher-ticket::before,
+    .voucher-ticket::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+    }
+    .voucher-ticket::before {
+      left: -6px;
+      clip-path: inset(0 0 0 50%);
+    }
+    .voucher-ticket::after {
+      right: -6px;
+      clip-path: inset(0 50% 0 0);
+    }
+  </style>
+</head>
+<body class="outer-transparent-wrap w-full min-h-screen">
+  <!-- Transparent outer wrapper with symmetric 36px top/bottom spacing -->
+  <div class="outer-transparent-wrap w-full min-h-screen flex items-center justify-center py-[36px] px-2.5 sm:px-4">
+
+    <!-- Responsive white card container -->
+    <main class="w-full max-w-[360px] sm:max-w-[440px] md:max-w-[500px] mx-auto bg-white rounded-3xl p-3.5 sm:p-5 pb-2 sm:pb-2.5 shadow-[0_6px_20px_rgba(0,31,32,0.06)] border border-gray-100 space-y-3.5">
+
+      <!-- Top slider section -->
+      <section class="space-y-2">
+        <div class="text-[12px] font-normal text-gray-500 tracking-[-0.01em]">
+          Tenor Bulanan
+        </div>
+
+        <div class="flex items-center justify-between border-b border-gray-200 pb-2">
+          <div id="tenorHeadline" class="text-[18px] sm:text-[20px] font-medium text-[#001F20] tracking-[-0.015em] tabular-nums">
+            6 Bulan
+          </div>
+          <!-- Static info icon without tooltip -->
+          <span class="inline-flex items-center justify-center text-[#003638]" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <circle cx="12" cy="12" r="9.25"></circle>
+              <line x1="12" y1="10.5" x2="12" y2="16.5" stroke-linecap="round"></line>
+              <circle cx="12" cy="7.5" r="1.15" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </span>
+        </div>
+
+        <div class="pt-0.5">
+          <input
+            id="tenorSlider"
+            type="range"
+            min="1"
+            max="6"
+            step="1"
+            value="6"
+            aria-label="Tenor Bulanan"
+            class="tenor-slider"
+          />
+          <div class="flex items-center justify-between text-[12px] text-gray-500 mt-1.5 tabular-nums">
+            <span>1 bulan</span>
+            <span>6 bulan</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Summary card -->
+      <section class="summary-card bg-white rounded-xl border border-gray-100 p-3.5 sm:p-4">
+        <h2 class="text-[14px] sm:text-[15px] font-bold text-[#001F20] tracking-[-0.01em] mb-2.5 whitespace-nowrap">
+          Rangkuman Pinjaman &amp; Pembayaran 💸
+        </h2>
+
+        <div class="space-y-2 text-[13px] sm:text-[13.5px]">
+          <!-- Collapsible accordion -->
+          <button
+            id="accordionToggle"
+            type="button"
+            aria-expanded="true"
+            class="w-full flex items-center justify-between text-left py-0.5 cursor-pointer"
+          >
+            <span class="text-gray-600 font-normal">Nominal Diterima</span>
+            <span class="inline-flex items-center gap-1.5 font-medium text-[#001F20] tabular-nums">
+              <span>Rp9.700.000</span>
+              <svg
+                id="accordionChevron"
+                class="w-3.5 h-3.5 text-[#003638] transition-transform duration-200"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="18 15 12 9 6 15"></polyline>
+              </svg>
+            </span>
+          </button>
+
+          <div id="nominalDetails" class="accordion-content">
+            <div class="accordion-inner">
+              <div class="rounded-lg border border-gray-200 bg-white px-3 py-2 space-y-1.5">
+                <div class="flex items-center justify-between text-[12.5px] sm:text-[13px]">
+                  <span class="text-gray-500">Nominal Pokok</span>
+                  <span class="font-medium text-[#001F20] tabular-nums">Rp10.000.000</span>
+                </div>
+                <div class="flex items-center justify-between text-[12.5px] sm:text-[13px]">
+                  <span class="inline-flex items-center gap-1 text-gray-500">
+                    <span>Biaya Admin</span>
+                    <!-- Static info icon without tooltip -->
+                    <span class="inline-flex items-center justify-center text-gray-500" aria-hidden="true">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                        <circle cx="12" cy="12" r="9.25"></circle>
+                        <line x1="12" y1="10.5" x2="12" y2="16.5" stroke-linecap="round"></line>
+                        <circle cx="12" cy="7.5" r="1.15" fill="currentColor" stroke="none"></circle>
+                      </svg>
+                    </span>
+                  </span>
+                  <span class="font-medium text-[#001F20] tabular-nums">Rp300.000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-0.5">
+            <span class="text-gray-600 font-normal">Lama Tenor</span>
+            <span id="summaryTenor" class="font-medium text-[#001F20] tabular-nums">6 bulan</span>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="text-gray-600 font-normal">Bunga Pinjaman</span>
+            <span class="inline-flex items-center gap-1 font-medium text-[#001F20] tabular-nums">
+              <span>0,10% flat/hari</span>
+              <!-- Static info icon without tooltip -->
+              <span class="inline-flex items-center justify-center text-[#003638]" aria-hidden="true">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <circle cx="12" cy="12" r="9.25"></circle>
+                  <line x1="12" y1="10.5" x2="12" y2="16.5" stroke-linecap="round"></line>
+                  <circle cx="12" cy="7.5" r="1.15" fill="currentColor" stroke="none"></circle>
+                </svg>
+              </span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom section: voucher and always-horizontal action row with 8px bottom buffer -->
+      <section class="border-t border-slate-100 pt-2 pb-[8px] space-y-2.5">
+        <button
+          id="btnVoucher"
+          type="button"
+          class="voucher-ticket w-full flex items-center justify-between px-3 py-2 text-left cursor-pointer"
+        >
+          <span class="inline-flex items-center gap-2.5">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M5 9.5C5 8.11929 6.11929 7 7.5 7H20.5C21.8807 7 23 8.11929 23 9.5V11.2C21.785 11.55 20.9 12.66 20.9 14C20.9 15.34 21.785 16.45 23 16.8V18.5C23 19.8807 21.8807 21 20.5 21H7.5C6.11929 21 5 19.8807 5 18.5V16.8C6.215 16.45 7.1 15.34 7.1 14C7.1 12.66 6.215 11.55 5 11.2V9.5Z" fill="#16A34A"/>
+              <circle cx="11" cy="11.5" r="1.2" fill="#DCFCE7"/>
+              <circle cx="17" cy="16.5" r="1.2" fill="#DCFCE7"/>
+              <line x1="17.5" y1="10.5" x2="10.5" y2="17.5" stroke="#DCFCE7" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span class="text-[13px] font-semibold text-[#001F20]">
+              Lihat voucher 👀
+            </span>
+          </span>
+          <svg class="w-4 h-4 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <!-- Always horizontal flex row: Cicilan per Bulan on left, Lanjut pinned on right -->
+        <div class="flex flex-row items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <div class="text-[11.5px] sm:text-[12px] font-normal text-gray-500 leading-tight">
+              Cicilan per Bulan
+            </div>
+            <div id="monthlyInstallment" class="text-[18px] sm:text-[20px] font-bold text-[#001F20] leading-tight mt-0.5 tabular-nums tracking-[-0.015em]">
+              Rp1.966.667
+            </div>
+          </div>
+
+          <button
+            id="btnLanjut"
+            type="button"
+            class="shrink-0 bg-[#A3E635] hover:bg-[#95D62B] active:scale-[0.98] text-[#0A2218] font-bold text-[14px] px-6 sm:px-8 py-2.5 rounded-full transition-all cursor-pointer"
+          >
+            Lanjut
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const PRINCIPAL = 10000000;
+      const DAILY_RATE = 0.001; // 0.10% per day
+      const DAYS_PER_MONTH = 30;
+
+      const slider = document.getElementById('tenorSlider');
+      const headline = document.getElementById('tenorHeadline');
+      const summaryTenor = document.getElementById('summaryTenor');
+      const monthlyInstallment = document.getElementById('monthlyInstallment');
+      const accordionToggle = document.getElementById('accordionToggle');
+      const nominalDetails = document.getElementById('nominalDetails');
+      const accordionChevron = document.getElementById('accordionChevron');
+      const btnVoucher = document.getElementById('btnVoucher');
+      const btnLanjut = document.getElementById('btnLanjut');
+
+      // Format number into Indonesian Rupiah without decimals
+      function formatRupiah(value) {
+        return 'Rp' + Math.round(value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      // Notify parent frame of height changes for responsive iframe embedding
+      function postIframeHeight() {
+        try {
+          const height = Math.ceil(document.documentElement.scrollHeight);
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'TENOR_RESIZE', height: height }, '*');
+          }
+        } catch (err) {
+          // Ignore cross-origin postMessage errors
+        }
+      }
+
+      // Update slider active fill percentage
+      function updateSliderTrack(months) {
+        const min = Number(slider.min);
+        const max = Number(slider.max);
+        const percent = ((months - min) / (max - min)) * 100;
+        slider.style.background = `linear-gradient(to right, #003638 0%, #003638 ${percent}%, #E5E7EB ${percent}%, #E5E7EB 100%)`;
+      }
+
+      // Recalculate tenor labels and monthly installment
+      function updateTenorUI() {
+        const months = Number(slider.value);
+        headline.textContent = `${months} Bulan`;
+        summaryTenor.textContent = `${months} bulan`;
+
+        const principalPerMonth = PRINCIPAL / months;
+        const interestPerMonth = PRINCIPAL * DAILY_RATE * DAYS_PER_MONTH; // Rp300.000/month
+        monthlyInstallment.textContent = formatRupiah(principalPerMonth + interestPerMonth);
+
+        updateSliderTrack(months);
+        postIframeHeight();
+      }
+
+      // Accordion toggle for Nominal Diterima breakdown
+      let isExpanded = true;
+      accordionToggle.addEventListener('click', function () {
+        isExpanded = !isExpanded;
+        accordionToggle.setAttribute('aria-expanded', String(isExpanded));
+        nominalDetails.classList.toggle('collapsed', !isExpanded);
+        accordionChevron.style.transform = isExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
+        setTimeout(postIframeHeight, 240);
+      });
+
+      // Intentionally no messages, alerts, banners, modals, or console output
+      btnVoucher.addEventListener('click', function () {});
+      btnLanjut.addEventListener('click', function () {});
+
+      slider.addEventListener('input', updateTenorUI);
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const observer = new ResizeObserver(postIframeHeight);
+        observer.observe(document.body);
+      }
+
+      window.addEventListener('load', postIframeHeight);
+      updateTenorUI();
+    })();
+  </script>
+</body>
+</html>
