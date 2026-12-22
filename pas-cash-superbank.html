@@ -90,6 +90,7 @@
     @media (prefers-reduced-motion:reduce) { #cursor,#cursor-ring { transition:none; } }
     .project-pager { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:3rem 0 2rem; padding-top:1.25rem; border-top:1px solid var(--border); }
     .project-pager-link { display:flex; flex-direction:column; gap:.45rem; color:var(--ink); text-decoration:none; }
+    .project-pager-thumb { width:100%; aspect-ratio:2 / 1; object-fit:cover; border-radius:12px; margin-bottom:.65rem; }
     .project-pager-link.next { text-align:right; }
     .pager-label { color:var(--muted); font:500 .66rem 'DM Mono',monospace; letter-spacing:.04em; text-transform:uppercase; }
     .project-pager-link strong { font-size:clamp(1rem,2vw,1.35rem); letter-spacing:0; }
@@ -280,7 +281,7 @@
         <h2>From discovery to repayment</h2>
         <div class="flow-grid">
           <article class="flow-card"><h3>Discover PAS during onboarding, from a home-screen widget, or through Grab and OVO.</h3><p>New-to-bank users could find PAS during onboarding and choose to opt in then or later. A home-screen widget and contextual entry points in Grab and OVO made the offer discoverable without relying on intrusive pop-ups.</p><figure class="md-figure"><img src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank/PAS_Cash_-_Discovery_Nudge.png" alt="PAS discovery during Superbank onboarding"><figcaption>PAS discovery during Superbank onboarding</figcaption></figure><figure class="md-figure"><img src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank/PAS_Cash_-_ETB_Application.png" alt="PAS discovery for Existing-to-Bank user"><figcaption>PAS discovery for Existing-to-Bank user</figcaption></figure><figure class="md-figure"><img src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank/PAS_Cash_-_Integration_in_OVO.png" alt="PAS discovery on ecosystem - OVO"><figcaption>PAS discovery on ecosystem - OVO</figcaption></figure></article>
-          <article class="flow-card"><h3>Choose a loan amount and repayment date.</h3><p>Daily interest updates as the borrower adjusts the amount, and the date can be chosen around when income arrives.</p><figure class="md-figure"><img src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank%20Refine.assets/Disbursement%20Flow.svg" alt="Disbursement journey on updated dashboard"><figcaption>Disbursement journey on updated dashboard</figcaption></figure><figure class="md-figure"><img src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank%20Refine.assets/Select%20Due%20Date%20Flow.svg" alt="Selecting due date during the disbursement"><figcaption>Selecting due date during the disbursement</figcaption></figure></article>
+          <article class="flow-card"><h3>Choose a loan amount and repayment date.</h3><p>Daily interest updates as the borrower adjusts the amount, and the date can be chosen around when income arrives.</p><figure class="md-figure"><img src="assets/PAS%20Cash/Disbursement/Disbursement%20Flow.svg" alt="Disbursement journey on updated dashboard"><figcaption>Disbursement journey on updated dashboard</figcaption></figure><figure class="md-figure"><img src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank%20Refine.assets/Select%20Due%20Date%20Flow.svg" alt="Selecting due date during the disbursement"><figcaption>Selecting due date during the disbursement</figcaption></figure></article>
           <article class="flow-card flow-card-embed"><h3>Review the cost before confirming</h3><p>The amount received and total repayment come first; a cost breakdown is one tap away, with full terms available.</p><p class="try-it-out"><span>Try it out</span><span class="try-it-arrow" aria-hidden="true">↓</span></p><div class="flow-embed-wrap"><iframe class="flow-embed" src="assets/PAS%20Cash/preview_ui_tenor_bulanan.html" title="Simulasi Tenor Bulanan" loading="lazy" allowtransparency="true" scrolling="no"></iframe></div></article>
           <article class="flow-card flow-card-after-embed"><h3>Track and repay.</h3><p>The dashboard shows the remaining payable and reminders closer to the due date. Borrowers can pay the current installment or the full loan.</p><iframe class="billing-state-embed" src="assets/PAS%20Cash/pas-billing-states.html" title="Pinjaman Atur Sendiri billing states" loading="lazy" allowtransparency="true"></iframe></article>
         </div>
@@ -290,7 +291,7 @@
         <h2>What changed for users and the product</h2>
         <div class="outcome-grid">
           <article class="outcome-card"><span class="decision-kicker">User testing · Empty state</span><span class="stat">7 of 10</span><p>Users said the value proposition strengthened their trust in PAS.</p></article>
-          <article class="outcome-card"><span class="decision-kicker">Redesign · Time on task</span><span class="stat">1m58s → 1m54s</span><p>Loan disbursement time on task dropped by 4 seconds after the redesign.</p></article>
+          <article class="outcome-card"><span class="decision-kicker">Redesign · Time on task</span><span class="stat">118s → 114s</span><p>Loan disbursement time on task dropped by 4 seconds after the redesign.</p></article>
         </div>
         <div class="outcome-context"><span class="decision-kicker">Broader product and ecosystem context</span>
           <div class="outcome-grid outcome-grid--product">
@@ -309,7 +310,7 @@
       </article>
     </div>
     <nav class="project-pager" aria-label="Project navigation">
-      <a class="project-pager-link previous" href="ohana-indonesia.html"><span class="pager-label">← Previous project</span><strong>OHANA Indonesia</strong></a>
+      <a class="project-pager-link previous" href="ohana-indonesia.html"><img class="project-pager-thumb" src="assets/Thumbnail_OHANA.png" alt="OHANA Indonesia website redesign"><span class="pager-label">← Previous project</span><strong>OHANA Indonesia</strong></a>
       <a class="project-pager-link next" href="ovo-nabung-superbank.html"><span class="pager-label">Next project →</span><strong>OVO Nabung by Superbank</strong></a>
     </nav>
     <footer class="site-footer"><span>PAS Cash by Superbank</span><span>Case study</span></footer>
