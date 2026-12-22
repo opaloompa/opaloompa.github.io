@@ -991,7 +991,6 @@ button:focus-visible, a:focus-visible {
   display: block;
   object-fit: cover;
   z-index: 2;
-  cursor: zoom-in;
 }
 
 .case-body-layout {
@@ -1134,7 +1133,7 @@ button:focus-visible, a:focus-visible {
 
 body.image-zoom-open { overflow: hidden; }
 .case-visual.is-enlarged,
-.case-cover.is-enlarged {
+.case-content figure.is-enlarged {
   position: fixed;
   inset: 4vh 4vw;
   z-index: 1600;
@@ -1151,7 +1150,7 @@ body.image-zoom-open { overflow: hidden; }
   box-shadow: 0 16px 64px rgba(0, 0, 0, .35);
 }
 .case-visual.is-enlarged img,
-.case-cover.is-enlarged img {
+.case-content figure.is-enlarged img {
   position: relative;
   inset: auto;
   width: auto;
@@ -1159,11 +1158,14 @@ body.image-zoom-open { overflow: hidden; }
   max-width: 100%;
   max-height: 78vh;
   object-fit: contain;
-  transform: scale(var(--image-zoom, 1));
+  transform: translate3d(var(--image-pan-x, 0px), var(--image-pan-y, 0px), 0) scale(var(--image-zoom, 1));
   transform-origin: center;
+  touch-action: none;
+  cursor: grab;
   transition: transform .2s ease;
-  cursor: zoom-out;
 }
+.case-visual.is-enlarged img.is-panning,
+.case-content figure.is-enlarged img.is-panning { cursor: grabbing; transition: none; }
 .image-zoom-controls {
   position: absolute;
   z-index: 2;
@@ -1194,9 +1196,9 @@ body.image-zoom-open { overflow: hidden; }
 
 @media (max-width: 680px) {
   .case-visual.is-enlarged,
-  .case-cover.is-enlarged { inset: 2vh 2vw; padding: 4rem .6rem .8rem; }
+  .case-content figure.is-enlarged { inset: 2vh 2vw; padding: 4rem .6rem .8rem; }
   .case-visual.is-enlarged img,
-  .case-cover.is-enlarged img { max-height: 76vh; }
+  .case-content figure.is-enlarged img { max-height: 76vh; }
 }
 
 .reviews-section { overflow-x: clip; background: var(--cream); }
@@ -1689,7 +1691,7 @@ body { letter-spacing: 0; line-height: 1.55; }
 /* Case studies retain their two-column reading layout on desktop and tablet. */
 .case-page { width: min(1440px, calc(100% - 64px)); }
 .case-head { max-width: 860px; padding-top: 2rem; }
-.case-head h1 { font-size: clamp(3rem, 8vw, 7.5rem); letter-spacing: -.06em; line-height: .9; font-weight: 500; }
+.case-head h1 { font-size: clamp(3rem, 8vw, 7.5rem); letter-spacing: -.025em; line-height: 1.04; font-weight: 500; }
 .case-cover { border-radius: clamp(14px, 2vw, 24px); border: 0; min-height: clamp(250px, 48vw, 680px); }
 .case-body-layout { grid-template-columns: minmax(150px, 220px) minmax(0, 760px); gap: clamp(2rem, 5vw, 5rem); }
 .case-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
@@ -1734,24 +1736,11 @@ body { letter-spacing: 0; line-height: 1.55; }
 }
 
 
-/* The Works listing becomes a balanced two-column grid above mobile width. */
-.projects.tunnel-projects {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(2.5rem, 5vw, 5rem) clamp(1.25rem, 3vw, 3rem);
-  perspective: 1600px;
-}
+/* Keep every project entry aligned to the same reading column on Works. */
 .projects.tunnel-projects .project,
 .projects.tunnel-projects .project:nth-child(even) {
-  display: block;
   width: 100%;
   max-width: 100%;
-  align-self: start;
-}
-.projects.tunnel-projects .project-art { aspect-ratio: 1.35 / 1; }
-@media (max-width: 767px) {
-  .projects.tunnel-projects { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Keep the subpage navigation aligned with the current homepage header. */
@@ -1775,15 +1764,3 @@ body { letter-spacing: 0; line-height: 1.55; }
   .navlinks .theme { width: 72px; height: 40px; padding: 3px; gap: 2px; }
   .navlinks .theme-emoji { width: 30px; height: 30px; }
 }
-
-/* Mobile review controls use the compact segmented indicators from the preview. */
-.review-pagination { display: none; }
-@media (max-width: 680px) {
-  .review-pagination { display: flex; justify-content: flex-start; gap: 16px; width: 100%; margin: 0 0 20px; }
-  .review-pagination button { flex: 1 1 0; height: 18px; padding: 8px 0; border: 0; background: transparent; cursor: pointer; }
-  .review-pagination button::before { content: ""; display: block; width: 100%; height: 2px; background: var(--border); transition: background-color .25s ease, transform .25s ease; }
-  .review-pagination button[aria-current="true"]::before { background: var(--accent); transform: scaleY(1.5); }
-  .review-controls { display: none; }
-  .review-card { flex-basis: 100%; }
-}
-.navlinks a[href*="#framework"] { order: 2; }

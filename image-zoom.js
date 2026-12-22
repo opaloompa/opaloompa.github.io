@@ -1,18 +1,61 @@
 (() => {
-  const images = [...document.querySelectorAll('.case-page .case-cover img, .case-page .case-gallery .case-visual img')];
+  const images = [...document.querySelectorAll('.case-page .case-gallery .case-visual img, .case-page .case-content figure img')];
   if (!images.length) return;
 
   let activeFrame = null;
   let activeImage = null;
   let zoom = 1;
+  let panX = 0;
+  let panY = 0;
+  let drag = null;
 
   function handleBackdropClick(event) {
     if (event.target === activeFrame) closeZoom();
   }
 
+  function startPan(event) {
+    if (zoom <= 1 || event.button !== 0) return;
+    drag = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, panX, panY };
+    activeImage.setPointerCapture(event.pointerId);
+    activeImage.classList.add('is-panning');
+    event.preventDefault();
+  }
+
+  function movePan(event) {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    panX = drag.panX + event.clientX - drag.x;
+    panY = drag.panY + event.clientY - drag.y;
+    applyPan();
+  }
+
+  function endPan(event) {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    drag = null;
+    activeImage.classList.remove('is-panning');
+    if (activeImage.hasPointerCapture(event.pointerId)) activeImage.releasePointerCapture(event.pointerId);
+  }
+
+  function panWithWheel(event) {
+    if (zoom <= 1 || event.target.closest('.image-zoom-controls, .image-enlarger-close')) return;
+    event.preventDefault();
+    panX -= event.deltaX;
+    panY -= event.deltaY;
+    applyPan();
+  }
+
+  function applyPan() {
+    const maxX = Math.max(0, activeImage.clientWidth * (zoom - 1) / 2);
+    const maxY = Math.max(0, activeImage.clientHeight * (zoom - 1) / 2);
+    panX = Math.max(-maxX, Math.min(maxX, panX));
+    panY = Math.max(-maxY, Math.min(maxY, panY));
+    activeFrame.style.setProperty('--image-pan-x', `${panX}px`);
+    activeFrame.style.setProperty('--image-pan-y', `${panY}px`);
+  }
+
   function setZoom(nextZoom) {
-    zoom = Math.min(3, Math.max(.75, nextZoom));
+    zoom = Math.min(3, Math.max(1, nextZoom));
     activeFrame.style.setProperty('--image-zoom', zoom.toFixed(2));
+    applyPan();
     const resetButton = activeFrame.querySelector('.image-zoom-reset');
     resetButton.textContent = `${Math.round(zoom * 100)}%`;
     resetButton.setAttribute('aria-label', `Reset image zoom (currently ${Math.round(zoom * 100)}%)`);
@@ -25,6 +68,13 @@
     activeFrame.removeAttribute('aria-modal');
     activeFrame.removeAttribute('aria-label');
     activeFrame.style.removeProperty('--image-zoom');
+    activeFrame.style.removeProperty('--image-pan-x');
+    activeFrame.style.removeProperty('--image-pan-y');
+    activeImage.removeEventListener('pointerdown', startPan);
+    activeImage.removeEventListener('pointermove', movePan);
+    activeImage.removeEventListener('pointerup', endPan);
+    activeImage.removeEventListener('pointercancel', endPan);
+    activeFrame.removeEventListener('wheel', panWithWheel);
     activeFrame.querySelector('.image-zoom-controls')?.remove();
     activeFrame.querySelector('.image-enlarger-close')?.remove();
     activeFrame.removeEventListener('click', handleBackdropClick);
@@ -37,14 +87,13 @@
   }
 
   function openZoom(image) {
-    if (activeImage === image) {
-      setZoom(zoom + .25);
-      return;
-    }
+    if (activeImage === image) return;
     if (activeFrame) closeZoom();
     activeImage = image;
-    activeFrame = image.closest('.case-visual, .case-cover');
+    activeFrame = image.closest('.case-visual, figure');
     zoom = 1;
+    panX = 0;
+    panY = 0;
     activeFrame.classList.add('is-enlarged');
     activeFrame.setAttribute('role', 'dialog');
     activeFrame.setAttribute('aria-modal', 'true');
@@ -85,6 +134,11 @@
     controls.append(zoomOut, reset, zoomIn);
     activeFrame.append(controls, close);
     activeFrame.addEventListener('click', handleBackdropClick);
+    activeFrame.addEventListener('wheel', panWithWheel, { passive: false });
+    activeImage.addEventListener('pointerdown', startPan);
+    activeImage.addEventListener('pointermove', movePan);
+    activeImage.addEventListener('pointerup', endPan);
+    activeImage.addEventListener('pointercancel', endPan);
     setZoom(1);
     close.focus();
   }

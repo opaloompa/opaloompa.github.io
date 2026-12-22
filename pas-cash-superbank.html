@@ -1,305 +1,417 @@
 <!doctype html>
 <html lang="en" data-theme="light">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>PAS Cash UX Case Study | Naufal Rifqi</title>
-    <meta name="description" content="An embedded lending experience for Superbank, Grab, and OVO with flexible repayment dates, clear borrowing costs, and repayment support.">
-    <link rel="canonical" href="https://opaloompa.github.io/pas-cash-superbank.html">
-    <meta property="og:type" content="article">
-    <meta property="og:title" content="PAS Cash UX Case Study | Naufal Rifqi">
-    <meta property="og:description" content="An embedded lending experience for Superbank, Grab, and OVO with flexible repayment dates, clear borrowing costs, and repayment support.">
-    <meta property="og:url" content="https://opaloompa.github.io/pas-cash-superbank.html">
-    <meta property="og:image" content="https://opaloompa.github.io/assets/Thumbnail_PAS-by-superbank.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="PAS Cash UX Case Study | Naufal Rifqi">
-    <meta name="twitter:description" content="An embedded lending experience for Superbank, Grab, and OVO with flexible repayment dates, clear borrowing costs, and repayment support.">
-    <meta name="twitter:image" content="https://opaloompa.github.io/assets/Thumbnail_PAS-by-superbank.png">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"PAS Cash by Superbank","author":{"@type":"Person","name":"Naufal Rifqi","url":"https://opaloompa.github.io/"},"about":["UX design","PAS Cash by Superbank"]}</script>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
-    
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="portfolio.css?v=live-redesign">
-  </head>
-  <body>
-    <!-- Top Navigation Bar -->
-    <header class="topbar">
-      <nav class="nav wrap">
-        <a class="logo" href="index.html">Naufal<b>.</b></a>
-        <div class="navlinks">
-          <a href="index.html#about">About</a>
-          <a href="Works.html">Work</a>
-          <a href="index.html#contact">Contact</a>
-          <button class="theme" id="themeToggle" aria-label="Switch to dark theme"><span class="theme-emoji icon-sun" aria-hidden="true">🌖</span><span class="theme-emoji icon-moon" aria-hidden="true">🌘</span></button>
-          <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-        </div>
-      </nav>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PAS Cash by Superbank: redesigning digital borrowing with clearer costs and repayment management.">
+  <title>PAS Cash by Superbank | Naufal Rifqi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portfolio.css?v=title-tracking-6">
+  <style>
+    :root { --preview-width:1180px; }
+    .case-page { padding-top:calc(var(--nav-h, 76px) + 1.5rem); padding-bottom:5rem; }
+    .case-body-layout { margin-top:2rem; }
+    .section-label { display:none; }
+    .section-body { min-width:0; }
+    .case-head h1, .section-body h2, .section-body h3 { font-kerning:normal; }
+    .case-head h1 { line-height:1.08; letter-spacing:-.015em; margin-bottom:1.25rem; }
+    .section-body h2 { margin:0 0 1.25rem; line-height:1.22; letter-spacing:-.005em; text-wrap:balance; }
+    .section-body h3 { margin:2.3rem 0 .85rem; line-height:1.28; letter-spacing:0; text-wrap:balance; }
+    .opening-note { padding:1.2rem 1.35rem; border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:.85rem; background:var(--card); margin:1.5rem 0; }
+    .opening-note span,.decision-kicker { display:block; color:var(--muted); font:500 .66rem 'DM Mono',monospace; letter-spacing:.1em; text-transform:uppercase; }
+    .opening-note p { max-width:none; margin:.55rem 0 0; font-size:clamp(1.1rem,2vw,1.45rem); line-height:1.45; }
+    .responsibilities { display:grid; gap:.8rem; margin:1.8rem 0 0; padding:0; list-style:none; counter-reset:roles; }
+    .responsibilities li { counter-increment:roles; display:grid; grid-template-columns:2.4rem 1fr; gap:.7rem; padding:1rem 0; border-top:1px solid var(--border); }
+    .responsibilities li::before { content:'0' counter(roles); color:var(--accent); font:500 .7rem 'DM Mono',monospace; padding-top:.3rem; }
+    .pilot-quote { position:relative; width:fit-content; max-width:min(100%,34rem); margin:1.5rem 0 1.75rem; padding:.95rem 1.3rem; border-radius:1.2rem 1.2rem 1.2rem .25rem; background:var(--card); border:1px solid var(--border); font:500 clamp(1rem,1.7vw,1.2rem)/1.5 var(--sans); letter-spacing:0; }
+    .pilot-quote::after { content:""; position:absolute; left:.85rem; bottom:-.4rem; width:.7rem; height:.7rem; background:var(--card); border-right:1px solid var(--border); border-bottom:1px solid var(--border); transform:rotate(45deg); }
+    .pilot-quote p { max-width:none; margin:0; }
+    .md-figure { margin:1.4rem 0 2rem; }
+    .md-figure img { display:block; width:100%; height:auto; border-radius:.8rem; }
+    .md-figure figcaption { margin-top:.55rem; color:var(--muted); font-size:.8rem; }
+    .research-table-wrap { overflow-x:auto; margin:1.5rem 0 2rem; border:1px solid var(--border); border-radius:.9rem; }
+    .research-table { width:100%; min-width:660px; border-collapse:collapse; font-size:.88rem; }
+    .research-table th,.research-table td { padding:.85rem; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+    .research-table th { background:var(--card); font:500 .65rem 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+    .research-table tr:last-child td { border-bottom:0; }
+    .decision { margin:2.2rem 0 0; padding-top:1.5rem; border-top:1px solid var(--border); }
+    .decision h3 { margin:.45rem 0 .9rem; line-height:1.28; }
+    .comparison-tabs { box-sizing:border-box; margin:1.4rem 0 2rem; border:1px solid var(--border); border-radius:1rem; background:var(--card); }
+    .case-content section.comparison-tabs { padding:1.5rem; }
+    .comparison-tablist { display:flex; gap:.5rem; margin:0 0 1.25rem; }
+    .comparison-tablist [role="tab"] { border:1px solid var(--border); border-radius:999px; padding:.55rem 1rem; background:transparent; color:var(--ink); font:600 .9rem var(--sans); cursor:pointer; }
+    .comparison-tablist [aria-selected="true"] { background:var(--ink); color:var(--paper); }
+    .comparison-panel { position:relative; box-sizing:border-box; padding:.25rem .25rem 0; }
+    .comparison-panel[hidden] { display:none; }
+    .comparison-stage { padding:1.25rem 1.5rem 1rem; border:1px solid var(--border); border-radius:.9rem; background-color:var(--cream); background-image:radial-gradient(color-mix(in srgb, var(--ink) 8%, transparent) .8px, transparent .8px); background-size:16px 16px; }
+    .compare-item { min-width:0; margin:0; }
+    .compare-item img { display:block; width:min(100%,620px); height:auto; max-height:min(70vh,680px); margin:0 auto; object-fit:contain; border-radius:.7rem; background:transparent; }
+    .compare-item figcaption { margin-top:.55rem; color:var(--muted); font-size:.82rem; }
+    .reveal-annotations { position:absolute; top:-3.45rem; right:.25rem; margin:0; padding:.45rem 0; border:0; border-radius:0; background:transparent; color:var(--ink); font:500 .78rem var(--sans); text-decoration:underline; text-underline-offset:.2em; cursor:pointer; }
+    .change-summary { margin:.75rem 0 0; padding-left:1.15rem; color:var(--muted); font-size:.9rem; }
+    .change-summary li { margin:.45rem 0; }
+    .comparison-tablist button:focus-visible,.reveal-annotations:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+    .decision-list { display:grid; gap:.45rem; padding-left:1.15rem; }
+    .flow-grid { display:grid; grid-template-columns:1fr; gap:.35rem; margin:1.4rem 0; }
+    .flow-card { min-width:0; padding:1rem 0; border:0; border-radius:0; background:transparent; }
+    .flow-card h3 { margin:.1rem 0 .7rem; font-size:1.15rem; line-height:1.3; }
+    .flow-card p { margin:.4rem 0 .8rem; font-size:.9rem; }
+    .flow-card img { display:block; width:100%; height:auto; border-radius:.5rem; }
+    .pending-visual { display:grid; place-items:center; min-height:190px; padding:1rem; border:1px dashed var(--border); border-radius:.7rem; color:var(--muted); font:500 .68rem 'DM Mono',monospace; text-align:center; text-transform:uppercase; letter-spacing:.08em; }
+    .flow-card-embed { padding-bottom:0; }
+    .flow-card-embed p { margin-bottom:0; }
+    .try-it-out { display:flex; align-items:center; gap:.45rem; margin:1.2rem 0 0; color:var(--muted); font:500 .72rem var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+    .try-it-arrow { display:inline-block; color:var(--accent); font-size:1rem; animation:tryArrowPulse 1.2s ease-in-out infinite; }
+    @keyframes tryArrowPulse { 0%,100% { opacity:.55; transform:translateY(-2px); } 50% { opacity:1; transform:translateY(3px); } }
+    @media (prefers-reduced-motion:reduce) { .try-it-arrow { animation:none; } }
+    .flow-embed-wrap { padding:12px 0 32px; }
+    .flow-embed { width:100%; height:480px; min-height:320px; display:block; margin:0 auto; border:0; border-radius:24px; background:transparent; }
+    .flow-card-after-embed { padding-top:0; }
+    .billing-state-embed { display:block; width:100%; height:900px; margin:0; border:0; background:transparent; }
+    .outcome-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.4rem 0; }
+    .outcome-grid--product { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .outcome-context { margin-top:2rem; }
+    .outcome-card .stat { color:var(--accent); font-variant-numeric:tabular-nums; background:transparent; border:0; border-radius:0; padding:0; }
+    .outcome-card { display:grid; grid-template-rows:minmax(2.4em,auto) 4rem 1fr; align-content:start; gap:.4rem; padding:1.2rem; border:1px solid var(--border); border-radius:.9rem; background:var(--card); }
+    .outcome-card .stat { display:block; align-self:center; margin:0; font:500 clamp(2rem,4vw,3.5rem)/1 var(--serif,'DM Serif Display',Georgia,serif); letter-spacing:-.04em; }
+    .outcome-card p { margin:.7rem 0 0; font-size:.9rem; }
+    .reflection-list { display:grid; gap:1rem; margin-top:1.4rem; }
+    .reflection-list p { padding:1rem 0; margin:0; border-top:1px solid var(--border); }
+    @media (min-width:768px) {
+      body { cursor:none; }
+      #cursor,#cursor-ring { display:block; pointer-events:none; position:fixed; top:0; left:0; z-index:1200; border-radius:50%; transform:translate(-50%,-50%); }
+      #cursor { width:11px; height:11px; background:var(--accent); transition:width .2s,height .2s; }
+      #cursor-ring { width:34px; height:34px; border:1px solid var(--accent); transition:width .25s,height .25s,opacity .25s; }
+      body.cursor-hover #cursor { width:17px; height:17px; }
+      body.cursor-hover #cursor-ring { width:48px; height:48px; opacity:.55; }
+    }
+    @media (prefers-reduced-motion:reduce) { #cursor,#cursor-ring { transition:none; } }
+    .project-pager { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:3rem 0 2rem; padding-top:1.25rem; border-top:1px solid var(--border); }
+    .project-pager-link { display:flex; flex-direction:column; gap:.45rem; color:var(--ink); text-decoration:none; }
+    .project-pager-link.next { text-align:right; }
+    .pager-label { color:var(--muted); font:500 .66rem 'DM Mono',monospace; letter-spacing:.04em; text-transform:uppercase; }
+    .project-pager-link strong { font-size:clamp(1rem,2vw,1.35rem); letter-spacing:0; }
+    .project-pager-link:hover strong { color:var(--accent); }
+    .site-footer { padding:1.5rem 0 3rem; border-top:1px solid var(--border); color:var(--muted); display:flex; justify-content:space-between; gap:1rem; font:500 .65rem 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.08em; }
+    .preview-banner { position:fixed; z-index:1200; inset:auto 0 0; padding:.65rem 1rem; background:var(--ink); color:var(--paper); text-align:center; font:500 .65rem 'DM Mono',monospace; letter-spacing:.08em; text-transform:uppercase; }
+    .preview-banner b { color:var(--accent); }
+    button:focus-visible,a:focus-visible,summary:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+    @media(max-width:760px) {
+      .case-page { padding-top:calc(var(--nav-h, 62px) + 1rem); }
+      .outcome-grid { grid-template-columns:1fr; }
+      .case-content section.comparison-tabs { padding:1rem; }
+      @media (min-width:768px) {
+      body { cursor:none; }
+      #cursor,#cursor-ring { display:block; pointer-events:none; position:fixed; top:0; left:0; z-index:1200; border-radius:50%; transform:translate(-50%,-50%); }
+      #cursor { width:11px; height:11px; background:var(--accent); transition:width .2s,height .2s; }
+      #cursor-ring { width:34px; height:34px; border:1px solid var(--accent); transition:width .25s,height .25s,opacity .25s; }
+      body.cursor-hover #cursor { width:17px; height:17px; }
+      body.cursor-hover #cursor-ring { width:48px; height:48px; opacity:.55; }
+    }
+    @media (prefers-reduced-motion:reduce) { #cursor,#cursor-ring { transition:none; } }
+    .project-pager { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:3rem 0 2rem; padding-top:1.25rem; border-top:1px solid var(--border); }
+    .project-pager-link { display:flex; flex-direction:column; gap:.45rem; color:var(--ink); text-decoration:none; }
+    .project-pager-link.next { text-align:right; }
+    .pager-label { color:var(--muted); font:500 .66rem 'DM Mono',monospace; letter-spacing:.04em; text-transform:uppercase; }
+    .project-pager-link strong { font-size:clamp(1rem,2vw,1.35rem); letter-spacing:0; }
+    .project-pager-link:hover strong { color:var(--accent); }
+    .site-footer { padding-bottom:3.5rem; }
+    }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar"><nav class="nav wrap" aria-label="Main navigation">
+    <a class="logo" href="index.html">Naufal<b>.</b></a>
+    <div class="navlinks"><a href="index.html#about">About</a><a href="Works.html">Work</a><a href="index.html#contact">Contact</a><button class="theme" id="themeToggle" type="button" aria-label="Switch theme"><span class="theme-emoji icon-sun" aria-hidden="true">🌖</span><span class="theme-emoji icon-moon" aria-hidden="true">🌘</span></button><button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+  </nav></header>
+  <div class="mobile-menu" id="mobileMenu"><a href="index.html#about">About</a><a href="Works.html">Work</a><a href="index.html#contact">Contact</a></div>
+  <main class="wrap case-page">
+    <a class="back" href="Works.html">← Back to Works</a>
+    <header class="case-head">
+      <div class="eyebrow">Digital lending · Superbank</div>
+      <h1>PAS Cash by Superbank</h1>
+      <p class="case-intro">Designing flexible digital borrowing with clear costs and repayment management.</p>
+      <div class="meta">
+        <div class="meta-item"><span class="meta-label">Timeline</span><span class="meta-value">2024</span></div>
+        <div class="meta-item"><span class="meta-label">Team</span><span class="meta-value">1 UX Writer · 2 UX Designers · 2 Project Managers</span></div>
+        <div class="meta-item"><span class="meta-label">Scope</span><span class="meta-value">UX Design · UX Research</span></div>
+      </div>
     </header>
+    <div class="case-cover"><img src="assets/Thumbnail_PAS-by-superbank.png" alt="PAS Cash by Superbank project cover"></div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="index.html#about">About</a>
-      <a href="Works.html">Work</a>
-      <a href="index.html#contact">Contact</a>
-    </div>
-
-    <!-- Main Content Area -->
-    <main class="wrap case-page">
-      <a class="back" href="Works.html">← Back to Works</a>
-      
-      <header class="case-head">
-        <div class="eyebrow">Digital lending · Superbank</div>
-        <h1>PAS Cash by Superbank</h1>
-        <p class="case-intro">Making digital borrowing easier to understand and adapt to a borrower’s cash flow.</p>
-        
-        <div class="meta">
-          <div class="meta-item">
-            <span class="meta-label">Timeline</span>
-            <span class="meta-value">Q1 2024</span>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label">Team / research</span>
-            <span class="meta-value">1 UX Writer · 2 UX Designers · 2 Project Managers</span>
-          </div>
-        </div>
-      </header>
-
-      <div class="case-cover">
-        <img src="assets/Thumbnail_PAS-by-superbank.png" alt="PAS project cover">
-      </div><div class="case-body-layout">
-<nav class="case-section-nav" aria-label="Project sections"><span class="case-outline-title">On this page</span><a href="#responsibilities">My responsibilities</a><a href="#context">Context</a><a href="#problem">Problem</a><a href="#decisions">Key decisions</a><a href="#solution">Solution</a><a href="#impact">Outcome</a><a href="#reflection">Reflection</a></nav>
-
-      <article class="case-content">
-        <section class="case-section reveal" id="responsibilities">
-          <h2>My responsibilities</h2>
-          <ol>
-            <li><strong>Superbank in-app experience (direct ownership):</strong> Designed the core product flows from disbursement through loan details and repayment. The onboarding team supported the user sign-up process.</li>
-            <li><strong>Design-system governance for lending:</strong> Documented rules for using Superbank’s design system and local components across PAS and lending, including when a one-off component was justified. Using fewer one-off components made developer handoff easier and reduced development time.</li>
-            <li><strong>Cross-stream collaboration (co-creation):</strong> Worked with Superbank onboarding, OVO, and Grab teams to connect loan onboarding across the ecosystem. Existing partner-user data supported a simpler sign-up flow.</li>
-            <li><strong>User testing:</strong> Ran testing on the disbursement process to assess fee transparency. The project source does not include the findings.</li>
-          </ol>
-        </section>
-        <section class="case-section reveal" id="context">
-          <h2>Embedded lending addressed rigid repayment and unclear costs</h2>
-          <p>PAS Cash (Pinjaman Atur Sendiri) is an unsecured digital loan product developed by Superbank and integrated into ecosystem apps including Grab and OVO. The project addressed rigid repayment schedules, complex applications, and limited fee transparency.</p>
-        </section>
-
-        <section class="case-section reveal" id="problem">
-          <h2>Borrowing had to work around real cash flow</h2>
-          <p>The project source identifies three problems: fixed due dates that may not match income, unclear fees when disbursed amounts differ from expectations, and lengthy applications that repeat document requests.</p>
-        </section>
-
-        <section class="case-section reveal" id="decisions">
-          <h2>Give borrowers control over timing and cost clarity</h2>
-          <p><strong>Adapt the date to cash flow:</strong> I designed for users to choose a preferred repayment date instead of relying on a fixed schedule. This supports different income cycles; adding choice also makes it important to keep the date and repayment terms clear.</p>
-          <p><strong>Make cost differences visible:</strong> I tested the disbursement experience for fee transparency and structured the pre-confirmation summary to separate the amount disbursed from total repayment, with contextual explanations. The project source does not include test findings or a measured design-level outcome.</p>
-          <p><strong>Use shared components by default:</strong> I documented when to use Superbank design-system components and when a custom lending component was warranted. This limited one-off components and eased handoff, while keeping custom UI for cases where existing components did not fit.</p>
-        </section>
-
-        <section class="case-section reveal" id="users">
-          <h2>Three groups shaped the borrowing experience</h2>
-          <p>The work considered gig economy workers with variable income, micro-merchants managing daily cash flow, and digital-native professionals who can face mid-month shortfalls. Their needs informed mobile-first interactions, visible balances, and repayment schedules that can match income timing.</p>
-        </section>
-
-        <section class="case-section reveal" id="solution">
-          <h2>Contextual entry points made PAS easier to discover</h2>
-          <p>New-to-bank users can discover PAS during onboarding and choose to opt in then or later. A home-screen widget and contextual entry points in partner apps make the offer easier to find without relying on intrusive pop-ups. The language emphasizes flexibility and clear costs.</p>
-          <div class="case-gallery">
-            <figure class="case-visual"><img src="Projects/PAS by Superbank/PAS Cash - Discovery Nudge.png" alt="PAS Cash discovery prompt in the banking experience" loading="lazy"><figcaption>Discovering PAS during onboarding</figcaption></figure>
-            <figure class="case-visual"><img src="Projects/PAS by Superbank/PAS Cash - ETB Application.png" alt="Existing-to-bank PAS Cash application screens" loading="lazy"><figcaption>Application entry for existing customers</figcaption></figure>
-            <figure class="case-visual"><img src="Projects/PAS by Superbank/PAS Cash - Integration in OVO.png" alt="PAS Cash entry point integrated in OVO" loading="lazy"><figcaption>Contextual access from OVO</figcaption></figure>
-          </div>
-        </section>
-
-        <section class="case-section reveal" id="borrowing">
-          <h2>Flexible borrowing with clear costs</h2>
-          <p>An interactive slider lets users choose a loan amount and preferred repayment date, while daily interest updates as the amount changes. Before confirmation, a structured cost summary distinguishes the disbursed amount from total repayment, with contextual explanations for terms.</p>
-          <div class="case-gallery">
-            <figure class="case-visual"><img src="Projects/PAS by Superbank/PAS Cash Disbursement.png" alt="PAS Cash disbursement and loan amount selection screens" loading="lazy"><figcaption>Choosing and reviewing a loan amount</figcaption></figure>
-            <figure class="case-visual"><img src="Projects/PAS by Superbank/PAS Cash - Change Due Date.png" alt="PAS Cash repayment due date selection screen" loading="lazy"><figcaption>Setting a preferred repayment date</figcaption></figure>
-          </div>
-        </section>
-
-        <section class="case-section reveal" id="repayment">
-          <h2>Repayment tools supported ongoing loan management</h2>
-          <p>The dashboard prioritizes remaining balance and the next payment. Dynamic reminder cards appear closer to the due date, and users can repay individual loans early according to their preferences.</p>
-          <div class="case-gallery">
-            <figure class="case-visual"><img src="Projects/PAS by Superbank/Dashboard State.png" alt="PAS Cash repayment dashboard showing balance and next payment" loading="lazy"><figcaption>Repayment dashboard</figcaption></figure>
-            <figure class="case-visual"><img src="Projects/PAS by Superbank/Individual Repayment.png" alt="PAS Cash flow for repaying an individual loan" loading="lazy"><figcaption>Repaying an individual loan</figcaption></figure>
-            <figure class="case-visual"><img src="Projects/PAS by Superbank/Multiple Repayment.png" alt="PAS Cash flow for managing multiple repayments" loading="lazy"><figcaption>Managing multiple repayments</figcaption></figure>
-          </div>
-        </section>
-
-        <section class="case-section reveal" id="impact">
-          <h2>Business and product context reported in the project brief</h2>
-          <p>Per the project source, PAS and its GROVO ecosystem integration had 4M+ active users and Rp6.2 trillion in gross disbursements, up from Rp2.92 trillion. These are business/product results, not outcomes attributed to my design. The source describes fee-transparency testing but does not report its findings or a measured design-level outcome.</p>
-          
-          <div class="stats">
-            <div class="stat">
-              <strong>+4M</strong>
-              <span>active users · business/product context</span>
-            </div>
-            <div class="stat">
-              <strong>Rp6.2T</strong>
-              <span>gross loan disbursements · business/product context</span>
-            </div>
-          </div>
-        </section>
-
-        <section class="case-section reveal" id="reflection">
-          <h2>Reflection: transparency needs a clear hierarchy</h2>
-          <p>Showing costs upfront can build trust, while too many financial figures can overwhelm users. Contextual placement and flexible repayment can support both access and risk reduction; transparency still needs a clear visual hierarchy.</p>
-        </section>
-      </article>
-</div>
-
-      <!-- Case Navigation -->
-      <nav class="next">
-        <a href="ovo-nabung-superbank.html">
-          <small>Next project →</small>
-          <strong>OVO Nabung by Superbank</strong><img class="next-thumb" src="assets/Thumbnail_OVO-Nabung.png" alt="" loading="lazy"><span class="next-description">Connecting OVO payments with Superbank savings through a joined-up digital banking experience.</span>
-        </a>
+    <div class="case-body-layout">
+      <nav class="case-section-nav" aria-label="Project sections">
+        <span class="case-outline-title">On this page</span>
+        <a href="#overview">Overview</a><a href="#role">My responsibilities</a><a href="#problem">The pilot</a><a href="#research">Research</a><a href="#decisions">Key decisions</a><a href="#flow">Overall flow</a><a href="#outcomes">Outcome</a><a href="#reflection">Reflection</a>
       </nav>
-    </main>
+      <article class="case-content">
+      <section id="overview"><p class="section-label">01 · Overview</p><div class="section-body">
+        <h2>Project Overview</h2>
+        <p>PAS Cash (Pinjaman Atur Sendiri) is an unsecured digital loan from Superbank, offered in the bank’s own app and through Grab and OVO. It began as a pilot localized from GXS FlexiLoan, Singapore’s digital credit line. The pilot proved there was demand, but not fit: borrowers found it too complex.</p>
+        <p>I led the redesign of the core product experience, from the first look at the dashboard through borrowing and repayment. Many of the problems I found were not screen problems. They came from product rules, business rules, and engineering logic. So the work was as much about changing those rules, together with Product, Business, and Engineering, as about redrawing screens.</p>
+        <div class="opening-note"><span>The question that guided the work</span><p>How do we make the full cost of a loan clear and easy to grasp, without asking borrowers to decode financial terms?</p></div>
+        <div class="opening-note"><span>The biggest trade-off</span><p>We gave up flexible early repayment to make the loan understandable, and we designed the experience so that trade felt fair.</p></div>
+      </div></section>
 
-    <!-- Page Footer -->
-    <div class="wrap">
-      <footer class="footer">
-        <a href="Works.html">All works</a>
-        <span>© <span id="year"></span> Naufal Rifqi</span>
-      </footer>
+      <section id="role"><p class="section-label">02 · My role</p><div class="section-body">
+        <h2>My Responsibility</h2>
+        <ol class="responsibilities">
+          <li><div><strong>Superbank in-app experience (direct ownership)</strong><br>Designed the core flows from dashboard and disbursement through loan details and repayment. The onboarding team supported sign-up.</div></li>
+          <li><div><strong>Product and business alignment</strong><br>Worked with Product, Business, and Engineering to turn confusing rules, such as the payment holiday and the multi-state entry card, into decisions the interface could explain or no longer needed to explain.</div></li>
+          <li><div><strong>Research</strong><br>Ran qualitative research with 10 users before the redesign to find what borrowers needed to see, and tested the redesigned empty state with 10 users.</div></li>
+          <li><div><strong>Design-system governance for lending</strong><br>Documented when to use Superbank's design system components and when a one-off component was justified. Fewer one-off components made developer handoff easier and reduced development time.</div></li>
+          <li><div><strong>Cross-stream collaboration</strong><br>Worked with the Superbank onboarding team, OVO, and Grab to connect loan onboarding across the ecosystem. Existing partner-user data supported a simpler sign-up flow.</div></li>
+        </ol>
+      </div></section>
+
+      <section id="problem"><p class="section-label">03 · The pilot</p><div class="section-body">
+        <h2>The pilot was generating complaints</h2>
+        <figure class="md-figure"><img src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank/GxS__PAS_Initial_Design_-_Localized_Effort.png" alt="Initial PAS design localized from GXS FlexiLoan"><figcaption>Initial PAS design localized from GXS FlexiLoan</figcaption></figure>
+        <p>The pilot showed demand for the product, but borrowers found parts of it hard to understand.</p>
+        <p>One complaint captured the problem:</p><blockquote class="pilot-quote"><p>“Why did my bill go up?”</p></blockquote>
+        <p>Paying two installments early could earn an interest discount and leave the borrower with nothing due the following month. But the early payment covered interest only up to the payment date. The remaining interest moved into the next installment, increasing the bill. The app didn’t explain the change, so borrowers contacted Customer Experience to ask why they owed more.</p>
+        <p>That complaint pointed to a wider issue: <strong>people had to interpret the product’s rules and screens to understand what they owed and what would happen next.</strong></p>
+      </div></section>
+
+      <section id="research"><p class="section-label">04 · Research</p><div class="section-body">
+        <h2>Research revealed four decisions to make</h2>
+        <p>Before redesigning, I interviewed 10 users and reviewed competitor experiences and Customer Experience feedback. The findings helped connect what borrowers struggled with to what the product needed to change.</p>
+        <div class="research-table-wrap"><table class="research-table"><thead><tr><th>Input</th><th>What it revealed</th><th>Design decision</th></tr></thead><tbody>
+          <tr><td>Customer Experience contacts about a higher bill after early payment</td><td>The repayment rule produced an unexpected amount</td><td>Change the repayment options</td></tr>
+          <tr><td>6 of 10 users wanted to know their total remaining payable</td><td>Installment amounts and counters didn’t answer “How much do I still owe?”</td><td>Lead with the remaining payable</td></tr>
+          <tr><td>The dashboard gave Borrow, History, and Information equal weight</td><td>The main borrowing action was easy to miss</td><td>Give borrowing clear priority</td></tr>
+          <tr><td>The home-screen card had two tap areas with destinations that changed by loan state</td><td>A tap could lead somewhere unexpected or skip the loan overview</td><td>Give the card one destination</td></tr>
+        </tbody></table></div>
+        <p>The research shifted the work from localizing the pilot’s screens to making the loan easier to understand at each decision point.</p>
+      </div></section>
+
+      <section id="decisions"><p class="section-label">05 · What changed</p><div class="section-body">
+        <h2>Four decisions made the experience clearer</h2>
+        <article class="decision"><span class="decision-kicker">01 · Product rule</span><h3>We changed the repayment rule</h3>
+          <p>We considered keeping early partial repayment and explaining the interest carry-over, allowing full payoff only, or removing partial early repayment. Together with Product and Business, we chose to remove partial prepayment.</p>
+          <p>Borrowers can pay the current installment or pay off the full loan. The experience also encourages them to wait for billing and pay multiple active loans together.</p>
+          <p>This removed the unexpected increase caused by carried-over interest and kept the bill aligned with what borrowers expected. The trade-off was real: borrowers lost flexibility they had used. The decision made the repayment rule simpler, but it also meant we had to make the remaining choices clear and manageable.</p>
+          <section class="comparison-tabs" data-comparison="repayment">
+            <div class="comparison-tablist" role="tablist" aria-label="Repayment rule comparison">
+              <button type="button" role="tab" id="repayment-before-tab" aria-selected="true" aria-controls="repayment-before-panel">Before</button>
+              <button type="button" role="tab" id="repayment-after-tab" aria-selected="false" aria-controls="repayment-after-panel">After</button>
+            </div>
+            <div class="comparison-panel" role="tabpanel" id="repayment-before-panel" aria-labelledby="repayment-before-tab">
+              <div class="comparison-stage"><figure class="compare-item"><img src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank%20Refine.assets/repayment%20rule-before.svg" alt="Before: repayment flow with early partial repayment"><figcaption>Early partial repayment and payment holiday</figcaption></figure></div>
+              <ul class="change-summary"><li>Borrowers could pay installments early and receive an interest discount.</li><li>Interest after the payment date carried over and could make the next bill higher.</li></ul>
+            </div>
+            <div class="comparison-panel" role="tabpanel" id="repayment-after-panel" aria-labelledby="repayment-after-tab" hidden>
+              <div class="comparison-stage"><figure class="compare-item"><img src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank%20Refine.assets/repayment%20rule-after.svg" alt="After: current-installment and full-payoff choices"><figcaption>Current installment or full payoff</figcaption></figure></div>
+              <ul class="change-summary"><li>Removed early partial repayment.</li><li>Kept the choice to pay the current installment or repay the full loan.</li><li>Grouped active loans at billing time so borrowers can review and pay them together.</li></ul>
+            </div>
+          </section>
+        </article>
+
+        <article class="decision"><span class="decision-kicker">02 · Entry point</span><h3>We gave the entry card one job</h3>
+          <p>The pilot’s home-screen card had two tap areas, and their destinations changed depending on the loan state. The redesigned card always opens the dashboard.</p>
+          <p>Borrowers can review their loan before choosing what to do. The simpler behavior also reduced the number of state-specific destinations that Product and Engineering needed to maintain.</p>
+          <section class="comparison-tabs" data-comparison="entry-card">
+            <div class="comparison-tablist" role="tablist" aria-label="Entry card comparison">
+              <button type="button" role="tab" id="entry-before-tab" aria-selected="true" aria-controls="entry-before-panel">Before</button>
+              <button type="button" role="tab" id="entry-after-tab" aria-selected="false" aria-controls="entry-after-panel">After</button>
+            </div>
+            <div class="comparison-panel" role="tabpanel" id="entry-before-panel" aria-labelledby="entry-before-tab">
+              <button class="reveal-annotations" type="button" aria-expanded="false" aria-controls="entry-before-image">see notes</button>
+              <div class="comparison-stage"><figure class="compare-item"><img id="entry-before-image" src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank%20Refine.assets/entry%20point-before-hidden.svg" data-reveal-src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank%20Refine.assets/entry%20point-before-reveal.svg" data-base-alt="Before: entry card with two state-dependent tap areas" data-reveal-alt="Entry-card annotations showing the two tap areas" alt="Before: entry card with two state-dependent tap areas"><figcaption>Two tap areas with state-dependent destinations</figcaption></figure>
+              </div>
+            </div>
+            <div class="comparison-panel" role="tabpanel" id="entry-after-panel" aria-labelledby="entry-after-tab" hidden>
+              <div class="comparison-stage"><figure class="compare-item"><img src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank%20Refine.assets/entry%20point-after.svg" alt="After: entry card opens the dashboard"><figcaption>One card, one dashboard destination</figcaption></figure></div>
+              <ul class="change-summary"><li>The whole card opens the dashboard.</li><li>Borrowers can review the loan before deciding what to do.</li></ul>
+            </div>
+          </section>
+        </article>
+
+        <article class="decision"><span class="decision-kicker">03 · Dashboard</span><h3>We made the main dashboard action clear</h3>
+          <p>Borrowing became the dashboard’s primary action, while History and Information remained available as secondary options.</p>
+          <p>We also replaced the blank first-time dashboard with an explanation of the product’s value. In a test with 10 users, 7 said seeing the USP strengthened their decision and trust in using PAS.</p>
+          <section class="comparison-tabs" data-comparison="dashboard">
+            <div class="comparison-tablist" role="tablist" aria-label="Dashboard comparison">
+              <button type="button" role="tab" id="dashboard-before-tab" aria-selected="true" aria-controls="dashboard-before-panel">Before</button>
+              <button type="button" role="tab" id="dashboard-after-tab" aria-selected="false" aria-controls="dashboard-after-panel">After</button>
+            </div>
+            <div class="comparison-panel" role="tabpanel" id="dashboard-before-panel" aria-labelledby="dashboard-before-tab">
+              <button class="reveal-annotations" type="button" aria-expanded="false" aria-controls="dashboard-before-image">see notes</button>
+              <div class="comparison-stage"><figure class="compare-item"><img id="dashboard-before-image" src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank%20Refine.assets/dashboard-before-hidden.svg" data-reveal-src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank%20Refine.assets/dashboard-before-reveal.svg" data-base-alt="Before: dashboard with equal-priority actions" data-reveal-alt="Annotations on the original dashboard action priority" alt="Before: dashboard with equal-priority actions"><figcaption>Borrow, History, and Information compete equally</figcaption></figure>
+              </div>
+              <ul class="change-summary"><li>The main borrowing action had the same visual weight as secondary actions.</li><li>The first-time dashboard did not explain the product’s value.</li></ul>
+            </div>
+            <div class="comparison-panel" role="tabpanel" id="dashboard-after-panel" aria-labelledby="dashboard-after-tab" hidden>
+              <button class="reveal-annotations" type="button" aria-expanded="false" aria-controls="dashboard-after-image">see notes</button>
+              <div class="comparison-stage"><figure class="compare-item"><img id="dashboard-after-image" src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank%20Refine.assets/dashboard-after-hidden.svg" data-reveal-src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank%20Refine.assets/dashboard-after-reveal.svg" data-base-alt="After: dashboard prioritizing borrowing and explaining product value" data-reveal-alt="Annotations on the redesigned dashboard and empty state" alt="After: dashboard prioritizing borrowing and explaining product value"><figcaption>Borrow leads; the empty state explains PAS value</figcaption></figure>
+              </div>
+              <ul class="change-summary"><li>Borrow is the primary action; History and Information remain available.</li><li>The empty state shows the product’s value instead of leaving a blank screen.</li><li>7 of 10 users said the USP strengthened their decision and trust in PAS.</li></ul>
+            </div>
+          </section>
+        </article>
+
+        <article class="decision"><span class="decision-kicker">04 · Loan overview</span><h3>We showed the total amount still owed</h3>
+          <p>The pilot emphasized the next installment and due date. Users wanted to understand their total remaining obligation, so the redesigned active-loan view leads with the remaining payable.</p>
+          <section class="comparison-tabs" data-comparison="remaining-payable">
+            <div class="comparison-tablist" role="tablist" aria-label="Remaining payable comparison">
+              <button type="button" role="tab" id="payable-before-tab" aria-selected="true" aria-controls="payable-before-panel">Before</button>
+              <button type="button" role="tab" id="payable-after-tab" aria-selected="false" aria-controls="payable-after-panel">After</button>
+            </div>
+            <div class="comparison-panel" role="tabpanel" id="payable-before-panel" aria-labelledby="payable-before-tab">
+              <button class="reveal-annotations" type="button" aria-expanded="false" aria-controls="payable-before-image">see notes</button>
+              <div class="comparison-stage"><figure class="compare-item"><img id="payable-before-image" src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank%20Refine.assets/loan%20card-before-hidden.svg" data-reveal-src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank%20Refine.assets/loan%20card-before-reveal.svg" data-base-alt="Before: loan card emphasizing the next installment and due date" data-reveal-alt="Annotations on the original loan card" alt="Before: loan card emphasizing the next installment and due date"><figcaption>Next installment and due date lead the card</figcaption></figure>
+              </div>
+              <ul class="change-summary"><li>The installment amount does not show the borrower’s full remaining obligation.</li><li>The due date is repeated across the active loans.</li></ul>
+            </div>
+            <div class="comparison-panel" role="tabpanel" id="payable-after-panel" aria-labelledby="payable-after-tab" hidden>
+              <button class="reveal-annotations" type="button" aria-expanded="false" aria-controls="payable-after-image">see notes</button>
+              <div class="comparison-stage"><figure class="compare-item"><img id="payable-after-image" src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank%20Refine.assets/loan%20card-after-hidden.svg" data-reveal-src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank%20Refine.assets/loan%20card-after-reveal.svg" data-base-alt="After: loan card emphasizing remaining payable" data-reveal-alt="Annotations on the redesigned loan card" alt="After: loan card emphasizing remaining payable"><figcaption>Remaining payable leads; installment count stays visible</figcaption></figure>
+              </div>
+              <ul class="change-summary"><li>Replaced the next installment amount with the remaining payable.</li><li>Removed the due date because the loans share the same due date.</li><li>Kept the installment count to show repayment progress.</li></ul>
+            </div>
+          </section>
+        </article>
+      </div></section>
+
+      <section id="flow"><p class="section-label">06 · Overall flow</p><div class="section-body">
+        <h2>From discovery to repayment</h2>
+        <div class="flow-grid">
+          <article class="flow-card"><h3>Discover PAS during onboarding, from a home-screen widget, or through Grab and OVO.</h3><p>New-to-bank users could find PAS during onboarding and choose to opt in then or later. A home-screen widget and contextual entry points in Grab and OVO made the offer discoverable without relying on intrusive pop-ups.</p><figure class="md-figure"><img src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank/PAS_Cash_-_Discovery_Nudge.png" alt="PAS discovery during Superbank onboarding"><figcaption>PAS discovery during Superbank onboarding</figcaption></figure><figure class="md-figure"><img src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank/PAS_Cash_-_ETB_Application.png" alt="PAS discovery for Existing-to-Bank user"><figcaption>PAS discovery for Existing-to-Bank user</figcaption></figure><figure class="md-figure"><img src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank/PAS_Cash_-_Integration_in_OVO.png" alt="PAS discovery on ecosystem - OVO"><figcaption>PAS discovery on ecosystem - OVO</figcaption></figure></article>
+          <article class="flow-card"><h3>Choose a loan amount and repayment date.</h3><p>Daily interest updates as the borrower adjusts the amount, and the date can be chosen around when income arrives.</p><figure class="md-figure"><img src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank%20Refine.assets/Disbursement%20Flow.svg" alt="Disbursement journey on updated dashboard"><figcaption>Disbursement journey on updated dashboard</figcaption></figure><figure class="md-figure"><img src="Projects/PAS%20Cash%20by%20Superbank%20(updated)/PAS%20Cash%20by%20Superbank%20Refine.assets/Select%20Due%20Date%20Flow.svg" alt="Selecting due date during the disbursement"><figcaption>Selecting due date during the disbursement</figcaption></figure></article>
+          <article class="flow-card flow-card-embed"><h3>Review the cost before confirming</h3><p>The amount received and total repayment come first; a cost breakdown is one tap away, with full terms available.</p><p class="try-it-out"><span>Try it out</span><span class="try-it-arrow" aria-hidden="true">↓</span></p><div class="flow-embed-wrap"><iframe class="flow-embed" src="assets/PAS%20Cash/preview_ui_tenor_bulanan.html" title="Simulasi Tenor Bulanan" loading="lazy" allowtransparency="true" scrolling="no"></iframe></div></article>
+          <article class="flow-card flow-card-after-embed"><h3>Track and repay.</h3><p>The dashboard shows the remaining payable and reminders closer to the due date. Borrowers can pay the current installment or the full loan.</p><iframe class="billing-state-embed" src="assets/PAS%20Cash/pas-billing-states.html" title="Pinjaman Atur Sendiri billing states" loading="lazy" allowtransparency="true"></iframe></article>
+        </div>
+      </div></section>
+
+      <section id="outcomes"><p class="section-label">07 · Outcomes</p><div class="section-body">
+        <h2>What changed for users and the product</h2>
+        <div class="outcome-grid">
+          <article class="outcome-card"><span class="decision-kicker">User testing · Empty state</span><span class="stat">7 of 10</span><p>Users said the value proposition strengthened their trust in PAS.</p></article>
+          <article class="outcome-card"><span class="decision-kicker">Redesign · Time on task</span><span class="stat">1m58s → 1m54s</span><p>Loan disbursement time on task dropped by 4 seconds after the redesign.</p></article>
+        </div>
+        <div class="outcome-context"><span class="decision-kicker">Broader product and ecosystem context</span>
+          <div class="outcome-grid outcome-grid--product">
+            <article class="outcome-card"><span class="decision-kicker">Grab–OVO integration</span><span class="stat">60%</span><p>Of total users came through the integration.</p></article>
+            <article class="outcome-card"><span class="decision-kicker">New active users</span><span class="stat">4M+</span><p>Reported across PAS and its ecosystem integration.</p></article>
+            <article class="outcome-card"><span class="decision-kicker">Gross loan disbursements</span><span class="stat">Rp6.2T</span><p>Up from Rp2.92 trillion.</p></article>
+          </div>
+          <p>Product and ecosystem results reflect the wider team’s work, not my design alone.</p>
+        </div>
+      </div></section>
+
+      <section id="reflection"><p class="section-label">08 · Reflection</p><div class="section-body">
+        <h2>What I learned</h2>
+        <div class="reflection-list"><p><strong>A confusing screen can point to a confusing rule.</strong> The payment-holiday complaint was resolved by changing the repayment options, not by adding an explanation to the same mechanic.</p><p><strong>Simplifying a product can mean giving something up.</strong> Removing partial repayment improved clarity but reduced flexibility. That trade needed agreement across Product and Business.</p><p><strong>Lead with the answer people need.</strong> Borrowers wanted to understand what they owed, so the redesigned dashboard made the remaining payable prominent.</p><p><strong>Localization includes product assumptions.</strong> Adapting the pilot meant reconsidering how its rules and choices would be understood in the local context, not only changing language and requirements.</p></div>
+      </div></section>
+      </article>
     </div>
+    <nav class="project-pager" aria-label="Project navigation">
+      <a class="project-pager-link previous" href="ohana-indonesia.html"><span class="pager-label">← Previous project</span><strong>OHANA Indonesia</strong></a>
+      <a class="project-pager-link next" href="ovo-nabung-superbank.html"><span class="pager-label">Next project →</span><strong>OVO Nabung by Superbank</strong></a>
+    </nav>
+    <footer class="site-footer"><span>PAS Cash by Superbank</span><span>Case study</span></footer>
+  </main>
 
-    <!-- Client Script -->
-    <script>
-      // Theme Toggle Handling
-      const tb = document.getElementById('themeToggle');
-      const saved = localStorage.getItem('portfolio-theme');
-      
-      if (saved) {
-        document.documentElement.dataset.theme = saved;
+  <script>
+    const cursor = document.createElement('div');
+    const ring = document.createElement('div');
+    cursor.id = 'cursor'; ring.id = 'cursor-ring'; document.body.append(cursor, ring);
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', event => { mx = event.clientX; my = event.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+    (function followCursor() { rx += (mx-rx)*.12; ry += (my-ry)*.12; ring.style.left = rx+'px'; ring.style.top = ry+'px'; requestAnimationFrame(followCursor); })();
+    document.querySelectorAll('a,button').forEach(el => { el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover')); el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover')); });
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('portfolio-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') root.dataset.theme = savedTheme;
+    const billingEmbed = document.querySelector('.billing-state-embed');
+    const syncBillingTheme = () => billingEmbed?.contentWindow?.postMessage({ type:'PAS_THEME', theme:root.dataset.theme }, '*');
+    billingEmbed?.addEventListener('load', syncBillingTheme);
+    const syncThemeLabel = () => toggle.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    syncThemeLabel();
+    syncBillingTheme();
+    toggle.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('portfolio-theme', root.dataset.theme);
+      syncThemeLabel();
+      syncBillingTheme();
+    });
+    const embed = document.querySelector('.flow-embed');
+    window.addEventListener('message', event => {
+      if (event.source !== embed.contentWindow || event.data?.type !== 'TENOR_RESIZE') return;
+      const height = Number(event.data.height);
+      if (Number.isFinite(height) && height > 0) embed.style.height = `${Math.ceil(height)}px`;
+    });
 
-        tb.setAttribute('aria-label', saved === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-      }
+    const mobileMenu = document.getElementById('mobileMenu');
+    const hamburger = document.getElementById('hamburger');
+    hamburger.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('open');
+      mobileMenu.classList.toggle('open', isOpen);
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }));
 
-      tb.addEventListener('click', () => {
-        let isDark = document.documentElement.dataset.theme !== 'dark';
-        document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
-        localStorage.setItem('portfolio-theme', document.documentElement.dataset.theme);
-
-        tb.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
-        tb.classList.remove('is-switching');
-        void tb.offsetWidth;
-        tb.classList.add('is-switching');
-        window.setTimeout(() => tb.classList.remove('is-switching'), 600);
-      });
-
-      // Mobile Menu Handling
-      const menu = document.getElementById('mobileMenu');
-      const hb = document.getElementById('hamburger');
-
-      function closeMenu() {
-        menu.classList.remove('open');
-        hb.classList.remove('open');
-        hb.setAttribute('aria-expanded', 'false');
-      }
-
-      hb.addEventListener('click', () => {
-        let isOpen = !menu.classList.contains('open');
-        menu.classList.toggle('open', isOpen);
-        hb.classList.toggle('open', isOpen);
-        hb.setAttribute('aria-expanded', String(isOpen));
-      });
-
-      // Scroll Reveal Animations
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            io.unobserve(entry.target);
-          }
+    document.querySelectorAll('.comparison-tabs').forEach(group => {
+      const tabs = [...group.querySelectorAll('[role="tab"]')];
+      const panels = [...group.querySelectorAll('[role="tabpanel"]')];
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((item, itemIndex) => {
+            const selected = itemIndex === index;
+            item.setAttribute('aria-selected', String(selected));
+            panels[itemIndex].hidden = !selected;
+          });
         });
-      }, { threshold: 0.12 });
-
-      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-      // Dynamic Copyright Year
-      document.getElementById('year').textContent = new Date().getFullYear();
-
-      // Custom Cursor Logic
-      const cursor = document.createElement('div');
-      const ring = document.createElement('div');
-      cursor.id = 'cursor';
-      ring.id = 'cursor-ring';
-      document.body.append(cursor, ring);
-
-      let mx = 0, my = 0, rx = 0, ry = 0;
-
-      document.addEventListener('mousemove', e => {
-        mx = e.clientX;
-        my = e.clientY;
-        cursor.style.left = mx + 'px';
-        cursor.style.top = my + 'px';
+        tab.addEventListener('keydown', event => {
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+          event.preventDefault();
+          const nextIndex = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+          tabs[nextIndex].focus();
+          tabs[nextIndex].click();
+        });
       });
-
-      (function followCursor() {
-        rx += (mx - rx) * 0.12;
-        ry += (my - ry) * 0.12;
-        ring.style.left = rx + 'px';
-        ring.style.top = ry + 'px';
-        requestAnimationFrame(followCursor);
-      })();
-
-      document.querySelectorAll('a, button').forEach(el => {
-        el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-        el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+      group.querySelectorAll('.reveal-annotations').forEach(button => {
+        button.addEventListener('click', () => {
+          const image = document.getElementById(button.getAttribute('aria-controls'));
+          const showAnnotations = button.getAttribute('aria-expanded') !== 'true';
+          if (showAnnotations) {
+            image.dataset.baseSrc = image.src;
+            image.src = image.dataset.revealSrc;
+            image.alt = image.dataset.revealAlt || image.alt;
+          } else {
+            image.src = image.dataset.baseSrc;
+            image.alt = image.dataset.baseAlt || image.alt;
+          }
+          button.setAttribute('aria-expanded', String(showAnnotations));
+          button.textContent = showAnnotations ? 'hide notes' : 'see notes';
+        });
       });
-    </script>
-  
-<script>
-  (() => {
-    const links = [...document.querySelectorAll('.case-section-nav a')];
-    const sections = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
-    if (!links.length || !sections.length) return;
-    let pending = false;
-    const activate = id => links.forEach(link => {
-      const active = link.hash === '#' + id;
+    });
+
+    const sectionLinks = [...document.querySelectorAll('.case-section-nav a')];
+    const sections = sectionLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+    const markSection = id => sectionLinks.forEach(link => {
+      const active = link.hash === `#${id}`;
       link.classList.toggle('is-active', active);
       if (active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
-    const update = () => {
-      pending = false;
-      const threshold = Math.min(180, window.innerHeight * .27);
-      let current = sections[0];
-      sections.forEach(section => {
-        if (section.getBoundingClientRect().top <= threshold) current = section;
-      });
-      activate(current.id);
-    };
-    const queueUpdate = () => {
-      if (pending) return;
-      pending = true;
-      window.requestAnimationFrame(update);
-    };
-    document.addEventListener('scroll', queueUpdate, { passive: true });
-    window.addEventListener('resize', queueUpdate);
-    window.addEventListener('hashchange', () => {
-      const target = location.hash && document.querySelector(location.hash);
-      if (target) activate(target.id);
-      queueUpdate();
-    });
-    queueUpdate();
-  })();
-</script>
-<script src="image-zoom.js" defer></script>
+    const sectionObserver = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (visible) markSection(visible.target.id);
+    }, { rootMargin: '-22% 0px -68% 0px', threshold: 0 });
+    sections.forEach(section => sectionObserver.observe(section));
+    sectionLinks.forEach(link => link.addEventListener('click', () => markSection(link.hash.slice(1))));
+  </script>
+  <script src="image-zoom.js?v=spacing-prompt-5" defer></script>
 </body>
 </html>
