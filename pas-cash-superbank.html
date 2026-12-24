@@ -71,6 +71,7 @@
     .flow-card-after-embed { padding-top:0; }
     .billing-state-embed { display:block; width:100%; height:900px; margin:0; border:0; background:transparent; }
     .outcome-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.4rem 0; }
+    .outcome-grid--featured { grid-template-columns:minmax(0,1fr); }
     .outcome-grid--product { grid-template-columns:repeat(3,minmax(0,1fr)); }
     .outcome-context { margin-top:2rem; }
     .outcome-card .stat { color:var(--accent); font-variant-numeric:tabular-nums; background:transparent; border:0; border-radius:0; padding:0; }
@@ -150,7 +151,7 @@
       </nav>
       <article class="case-content">
       <section id="overview"><p class="section-label">01 · Overview</p><div class="section-body">
-        <h2>Project Overview</h2>
+        <h2>Overview</h2>
         <p>PAS Cash (Pinjaman Atur Sendiri) is an unsecured digital loan from Superbank, offered in the bank’s own app and through Grab and OVO. It began as a pilot localized from GXS FlexiLoan, Singapore’s digital credit line. The pilot proved there was demand, but not fit: borrowers found it too complex.</p>
         <p>I led the redesign of the core product experience, from the first look at the dashboard through borrowing and repayment. Many of the problems I found were not screen problems. They came from product rules, business rules, and engineering logic. So the work was as much about changing those rules, together with Product, Business, and Engineering, as about redrawing screens.</p>
         <div class="opening-note"><span>The question that guided the work</span><p>How do we make the full cost of a loan clear and easy to grasp, without asking borrowers to decode financial terms?</p></div>
@@ -158,7 +159,7 @@
       </div></section>
 
       <section id="role"><p class="section-label">02 · My role</p><div class="section-body">
-        <h2>My Responsibility</h2>
+        <h2>My responsibilities</h2>
         <ol class="responsibilities">
           <li><div><strong>Superbank in-app experience (direct ownership)</strong><br>Designed the core flows from dashboard and disbursement through loan details and repayment. The onboarding team supported sign-up.</div></li>
           <li><div><strong>Product and business alignment</strong><br>Worked with Product, Business, and Engineering to turn confusing rules, such as the payment holiday and the multi-state entry card, into decisions the interface could explain or no longer needed to explain.</div></li>
@@ -190,7 +191,7 @@
       </div></section>
 
       <section id="decisions"><p class="section-label">05 · What changed</p><div class="section-body">
-        <h2>Four decisions made the experience clearer</h2>
+        <h2>What changed</h2>
         <article class="decision"><span class="decision-kicker">01 · Product rule</span><h3>We changed the repayment rule</h3>
           <p>We considered keeping early partial repayment and explaining the interest carry-over, allowing full payoff only, or removing partial early repayment. Together with Product and Business, we chose to remove partial prepayment.</p>
           <p>Borrowers can pay the current installment or pay off the full loan. The experience also encourages them to wait for billing and pay multiple active loans together.</p>
@@ -288,10 +289,13 @@
       </div></section>
 
       <section id="outcomes"><p class="section-label">07 · Outcomes</p><div class="section-body">
-        <h2>What changed for users and the product</h2>
-        <div class="outcome-grid">
-          <article class="outcome-card"><span class="decision-kicker">User testing · Empty state</span><span class="stat">7 of 10</span><p>Users said the value proposition strengthened their trust in PAS.</p></article>
-          <article class="outcome-card"><span class="decision-kicker">Redesign · Time on task</span><span class="stat">118s → 114s</span><p>Loan disbursement time on task dropped by 4 seconds after the redesign.</p></article>
+        <h2>What changed for users</h2>
+        <div class="outcome-grid outcome-grid--featured">
+          <article class="outcome-card"><span class="decision-kicker">Admin fee awareness</span><span class="stat">100%</span><p>All participants noticed the admin fee and considered it common among lending products. Some were disappointed because PAS had previously offered disbursement without one.</p></article>
+        </div>
+        <div class="outcome-grid outcome-grid--paired">
+          <article class="outcome-card"><span class="decision-kicker">Dashboard clarity</span><span class="stat">7 of 10</span><p>Participants found the redesigned dashboard clearer. The prominent disbursement action and value proposition helped them understand PAS and feel more confident.</p></article>
+          <article class="outcome-card"><span class="decision-kicker">Likelihood of use</span><span class="stat">8 of 10</span><p>Participants said they would use PAS Cash when needed, primarily because disbursement was fast and had no additional review stage.</p></article>
         </div>
         <div class="outcome-context"><span class="decision-kicker">Broader product and ecosystem context</span>
           <div class="outcome-grid outcome-grid--product">
@@ -299,19 +303,19 @@
             <article class="outcome-card"><span class="decision-kicker">New active users</span><span class="stat">4M+</span><p>Reported across PAS and its ecosystem integration.</p></article>
             <article class="outcome-card"><span class="decision-kicker">Gross loan disbursements</span><span class="stat">Rp6.2T</span><p>Up from Rp2.92 trillion.</p></article>
           </div>
-          <p>Product and ecosystem results reflect the wider team’s work, not my design alone.</p>
+          <p>Project records also cite 60% of total users coming from the Grab–OVO integration, 4M+ new active users, and Rp6.2 trillion in gross loan disbursements, up from Rp2.92 trillion. These results reflect the wider team’s work, not my design alone.</p>
         </div>
       </div></section>
 
       <section id="reflection"><p class="section-label">08 · Reflection</p><div class="section-body">
         <h2>What I learned</h2>
-        <div class="reflection-list"><p><strong>A confusing screen can point to a confusing rule.</strong> The payment-holiday complaint was resolved by changing the repayment options, not by adding an explanation to the same mechanic.</p><p><strong>Simplifying a product can mean giving something up.</strong> Removing partial repayment improved clarity but reduced flexibility. That trade needed agreement across Product and Business.</p><p><strong>Lead with the answer people need.</strong> Borrowers wanted to understand what they owed, so the redesigned dashboard made the remaining payable prominent.</p><p><strong>Localization includes product assumptions.</strong> Adapting the pilot meant reconsidering how its rules and choices would be understood in the local context, not only changing language and requirements.</p></div>
+        <div class="reflection-list"><p><strong>A confusing screen can point to a confusing rule.</strong> The payment-holiday complaint was resolved by changing the repayment options, not by adding an explanation to the same mechanic.</p><p><strong>Simplifying a product can mean giving something up.</strong> Removing partial repayment improved clarity but reduced flexibility. That trade needed agreement across Product and Business.</p><p><strong>Lead with the answer people need.</strong> Borrowers wanted to understand what they owed, so the redesigned dashboard made the remaining payable prominent.</p><p><strong>Localization includes product assumptions.</strong> Adapting the pilot meant reconsidering how its rules and choices would be understood in the local context, not only changing language and requirements.</p><p><strong>Speed and convenience drive usage, and repayment cost visibility still needs work.</strong> Validation showed strong interest in fast disbursement while highlighting remaining room to improve cost clarity.</p></div>
       </div></section>
       </article>
     </div>
     <nav class="project-pager" aria-label="Project navigation">
       <a class="project-pager-link previous" href="ohana-indonesia.html"><img class="project-pager-thumb" src="assets/Thumbnail_OHANA.png" alt="OHANA Indonesia website redesign"><span class="pager-label">← Previous project</span><strong>OHANA Indonesia</strong></a>
-      <a class="project-pager-link next" href="ovo-nabung-superbank.html"><span class="pager-label">Next project →</span><strong>OVO Nabung by Superbank</strong></a>
+      <a class="project-pager-link next" href="ovo-nabung-superbank.html"><img class="project-pager-thumb" src="assets/Thumbnail_OVO-Nabung.png" alt="OVO Nabung by Superbank project cover"><span class="pager-label">Next project →</span><strong>OVO Nabung by Superbank</strong></a>
     </nav>
     <footer class="site-footer"><span>PAS Cash by Superbank</span><span>Case study</span></footer>
   </main>
