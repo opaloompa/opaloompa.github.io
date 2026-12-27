@@ -1089,12 +1089,16 @@ button:focus-visible, a:focus-visible {
   border-radius: 10px;
 }
 
+.case-visual img,
+.playground-gallery img {
+  cursor: zoom-in;
+}
+
 .case-visual img {
   display: block;
   width: 100%;
   height: auto;
   object-fit: contain;
-  cursor: zoom-in;
 }
 
 .case-visual.is-enlarged {
@@ -1133,7 +1137,8 @@ button:focus-visible, a:focus-visible {
 
 body.image-zoom-open { overflow: hidden; }
 .case-visual.is-enlarged,
-.case-content figure.is-enlarged {
+.case-content figure.is-enlarged,
+.playground-gallery figure.is-enlarged {
   position: fixed;
   inset: 4vh 4vw;
   z-index: 1600;
@@ -1150,7 +1155,8 @@ body.image-zoom-open { overflow: hidden; }
   box-shadow: 0 16px 64px rgba(0, 0, 0, .35);
 }
 .case-visual.is-enlarged img,
-.case-content figure.is-enlarged img {
+.case-content figure.is-enlarged img,
+.playground-gallery figure.is-enlarged img {
   position: relative;
   inset: auto;
   width: auto;
@@ -1165,7 +1171,8 @@ body.image-zoom-open { overflow: hidden; }
   transition: transform .2s ease;
 }
 .case-visual.is-enlarged img.is-panning,
-.case-content figure.is-enlarged img.is-panning { cursor: grabbing; transition: none; }
+.case-content figure.is-enlarged img.is-panning,
+.playground-gallery figure.is-enlarged img.is-panning { cursor: grabbing; transition: none; }
 .image-zoom-controls {
   position: absolute;
   z-index: 2;
@@ -1196,9 +1203,11 @@ body.image-zoom-open { overflow: hidden; }
 
 @media (max-width: 680px) {
   .case-visual.is-enlarged,
-  .case-content figure.is-enlarged { inset: 2vh 2vw; padding: 4rem .6rem .8rem; }
+  .case-content figure.is-enlarged,
+  .playground-gallery figure.is-enlarged { inset: 2vh 2vw; padding: 4rem .6rem .8rem; }
   .case-visual.is-enlarged img,
-  .case-content figure.is-enlarged img { max-height: 76vh; }
+  .case-content figure.is-enlarged img,
+  .playground-gallery figure.is-enlarged img { max-height: 76vh; }
 }
 
 .reviews-section { overflow-x: clip; background: var(--cream); }

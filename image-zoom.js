@@ -1,5 +1,5 @@
 (() => {
-  const images = [...document.querySelectorAll('.case-page .case-gallery .case-visual img, .case-page .case-content figure img')];
+  const images = [...document.querySelectorAll('.case-page .case-gallery .case-visual img, .case-page .case-content figure img, .playground-gallery img')];
   if (!images.length) return;
 
   let activeFrame = null;
