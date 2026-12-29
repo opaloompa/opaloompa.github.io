@@ -24,6 +24,62 @@
     
     <!-- Stylesheets -->
     <link rel="stylesheet" href="portfolio.css?v=title-tracking-6">
+
+    <style>
+.case-page { padding-top:calc(var(--nav-h, 76px) + 1.5rem); padding-bottom:5rem; }
+    .case-body-layout { margin-top:2rem; }
+    .section-label { display:none; }
+    .section-body { min-width:0; }
+    .case-head h1,.section-body h2,.section-body h3 { font-kerning:normal; }
+    .case-head h1 { line-height:1.08; letter-spacing:-.015em; margin-bottom:1.25rem; }
+    .section-body h2 { margin:0 0 1.25rem; line-height:1.22; letter-spacing:-.005em; text-wrap:balance; }
+    .section-body h3 { margin:2.3rem 0 .85rem; line-height:1.28; text-wrap:balance; }
+    .opening-note { padding:1.2rem 1.35rem; border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:.85rem; background:var(--card); margin:1.5rem 0; }
+    .opening-note span,.decision-kicker { display:block; color:var(--muted); font:500 .66rem 'DM Mono',monospace; letter-spacing:.1em; text-transform:uppercase; }
+    .opening-note p { max-width:none; margin:.55rem 0 0; font-size:clamp(1.1rem,2vw,1.45rem); line-height:1.45; }
+    .responsibilities { display:grid; gap:.8rem; margin:1.8rem 0 0; padding:0; list-style:none; counter-reset:roles; }
+    .responsibilities li { counter-increment:roles; display:grid; grid-template-columns:2.4rem 1fr; gap:.7rem; padding:1rem 0; border-top:1px solid var(--border); }
+    .responsibilities li::before { content:'0' counter(roles); color:var(--accent); font:500 .7rem 'DM Mono',monospace; padding-top:.3rem; }
+    .pilot-quote { width:fit-content; max-width:min(100%,38rem); margin:1.4rem 0; padding:1rem 1.3rem; border-radius:1.1rem 1.1rem 1.1rem .25rem; background:var(--card); border:1px solid var(--border); font:500 clamp(1.05rem,1.8vw,1.3rem)/1.45 var(--sans); }
+    .pilot-quote p { max-width:none; margin:0; }
+    .research-table-wrap { overflow-x:auto; margin:1.5rem 0 2rem; border:1px solid var(--border); border-radius:.9rem; }
+    .research-table { width:100%; min-width:660px; border-collapse:collapse; font-size:.88rem; }
+    .research-table th,.research-table td { padding:.85rem; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+    .research-table th { background:var(--card); color:var(--muted); font:500 .65rem 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.08em; }
+    .research-table tr:last-child td { border-bottom:0; }
+    .decision { margin:2.2rem 0 0; padding-top:1.5rem; border-top:1px solid var(--border); }
+    .decision h3 { margin:.45rem 0 .9rem; line-height:1.28; }
+    .decision-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.25rem 0; }
+    .comparison-tabs { box-sizing:border-box; margin:1.4rem 0 2rem; padding:1.25rem; border:1px solid var(--border); border-radius:1rem; background:var(--card); }
+    .case-content section.comparison-tabs { padding:1.25rem; }
+    .comparison-tablist { display:flex; gap:.5rem; margin:0 0 1.1rem; }
+    .comparison-tablist [role="tab"] { border:1px solid var(--border); border-radius:999px; padding:.55rem 1rem; background:transparent; color:var(--ink); font:600 .9rem var(--sans); cursor:pointer; }
+    .comparison-tablist [aria-selected="true"] { background:var(--ink); color:var(--paper); }
+    .comparison-panel[hidden] { display:none; }
+    .comparison-stage { padding:1rem; border:1px solid var(--border); border-radius:.9rem; background:var(--cream); }
+    .comparison-stage .md-figure { margin:0; }
+    .comparison-stage .md-figure img { display:block; width:min(100%,760px); max-height:min(70vh,680px); margin:0 auto; object-fit:contain; }
+    .comparison-tablist button:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+    .md-figure { min-width:0; margin:1.2rem 0 1.7rem; }
+    .decision-gallery .md-figure { margin:0; }
+    .md-figure img { display:block; width:100%; height:auto; border-radius:.8rem; }
+    .md-figure figcaption { margin-top:.55rem; color:var(--muted); font-size:.8rem; }
+    .flow-grid { display:grid; grid-template-columns:1fr; gap:.35rem; margin:1.4rem 0; }
+    .flow-card { min-width:0; padding:1rem 0; border:0; border-radius:0; background:transparent; }
+    .flow-card h3 { margin:.1rem 0 .7rem; font-size:1.15rem; line-height:1.3; }
+    .flow-card p { margin:.4rem 0 .8rem; font-size:.92rem; }
+    .flow-card img { display:block; width:100%; height:auto; border-radius:.6rem; }
+    .outcome-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.4rem 0; }
+    .outcome-grid--featured { grid-template-columns:minmax(0,1fr); }
+    .outcome-card { display:grid; grid-template-rows:minmax(2.4em,auto) 4rem 1fr; align-content:start; gap:.4rem; padding:1.2rem; border:1px solid var(--border); border-radius:.9rem; background:var(--card); }
+    .outcome-card .stat { display:block; align-self:center; margin:0; color:var(--accent); background:transparent; border:0; border-radius:0; padding:0; font:500 clamp(2rem,4vw,3.5rem)/1 var(--serif,'DM Serif Display',Georgia,serif); letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
+    .outcome-card p { margin:.7rem 0 0; font-size:.9rem; }
+    .reflection-list { display:grid; gap:1rem; margin-top:1.4rem; }
+    .reflection-list p { padding:1rem 0; margin:0; border-top:1px solid var(--border); }
+    .site-footer { padding:1.5rem 0 3.5rem; border-top:1px solid var(--border); color:var(--muted); display:flex; justify-content:space-between; gap:1rem; font:500 .65rem 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.08em; }
+    @media(max-width:760px) { .case-page { padding-top:calc(var(--nav-h, 62px) + 1rem); } .decision-gallery,.outcome-grid { grid-template-columns:1fr; } .case-content section.comparison-tabs { padding:1rem; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+    </style>
   </head>
   <body>
     <!-- Top Navigation Bar -->
@@ -53,97 +109,111 @@
 
     <!-- Main Content Area -->
     <main class="wrap case-page">
-      <a class="back" href="Works.html">← Back to Works</a>
-      
-      <header class="case-head">
-        <div class="eyebrow">Digital savings · OVO + Superbank</div>
-        <h1>OVO Nabung by Superbank</h1>
-        <p class="case-intro">Connecting everyday payments with high-yield savings through a joined-up OVO and Superbank experience.</p>
-        
-        <div class="meta">
-          <div class="meta-item">
-            <span class="meta-label">Timeline</span>
-            <span class="meta-value">Q4 2024</span>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label">Team / research</span>
-            <span class="meta-value">3 UX Designers · 1 UX Writer · 3 Project Managers</span>
-          </div>
-        </div>
-      </header>
-
-      <div class="case-cover">
-        <img src="assets/Thumbnail_OVO-Nabung.png" alt="OVO project cover">
-      </div><div class="case-body-layout">
-<nav class="case-section-nav" aria-label="Project sections"><span class="case-outline-title">On this page</span><a href="#contribution">My responsibilities</a><a href="#context">Context</a><a href="#problem">Problem</a><a href="#decisions">Key decisions</a><a href="#design">Solution</a><a href="#outcomes">Outcome</a><a href="#reflection">Reflection</a></nav>
-
+    <a class="back" href="Works.html">← Back to Works</a>
+    <header class="case-head">
+      <div class="eyebrow">Digital savings · OVO + Superbank</div>
+      <h1>OVO Nabung by Superbank</h1>
+      <p class="case-intro">Connecting everyday payments with interest-earning savings through a joined-up OVO and Superbank experience.</p>
+      <div class="meta">
+        <div class="meta-item"><span class="meta-label">Timeline</span><span class="meta-value">Q4 2024</span></div>
+        <div class="meta-item"><span class="meta-label">Team</span><span class="meta-value">3 UX Designers · 1 UX Writer · 3 Project Managers</span></div>
+        <div class="meta-item"><span class="meta-label">Scope</span><span class="meta-value">UX Design · UX Research</span></div>
+      </div>
+    </header>
+    <div class="case-cover"><img src="assets/Thumbnail_OVO-Nabung.png" alt="OVO Nabung by Superbank project cover"></div>
+    <div class="case-body-layout">
+      <nav class="case-section-nav" aria-label="Project sections">
+        <span class="case-outline-title">On this page</span>
+        <a href="#overview">Overview</a><a href="#role">My responsibilities</a><a href="#problem">The problem</a><a href="#research">Research</a><a href="#decisions">Key decisions</a><a href="#flow">The experience</a><a href="#outcomes">Outcome</a><a href="#reflection">Reflection</a>
+      </nav>
       <article class="case-content">
-        <section class="case-section reveal" id="contribution">
-          <h2>My responsibilities</h2>
-          <ol>
-            <li><strong>Superbank in-app experience (direct ownership):</strong> Designed the core savings dashboard, Saku setup and management flows, and payment execution inside Superbank.</li>
-            <li><strong>Saku and savings structure (direct ownership):</strong> Created interaction models for allocating high-yield savings while keeping the main balance liquid for ecosystem payments.</li>
-            <li><strong>Transactions and payment UX (direct ownership):</strong> Designed QRIS payments, transfers, and transaction histories that reflect ecosystem-linked balances.</li>
-            <li><strong>Cross-stream collaboration (co-creation):</strong> Worked with OVO on microcopy, shared design tokens, edge-case error states, and deep-link behavior between OVO and Superbank.</li>
+        <section class="case-section reveal" id="overview"><p class="section-label">01 · Overview</p><div class="section-body">
+          <h2>Everyday spending could help money grow</h2>
+          <p>OVO Nabung by Superbank connects OVO’s everyday payments with Superbank’s interest-earning savings. OVO already served millions of people making frequent digital payments. As a newly launched digital bank, Superbank needed to acquire customers and grow product adoption.</p>
+          <p>The opportunity was to bring Superbank savings into OVO, letting people earn up to 5% p.a. while keeping funds accessible for everyday payments.</p>
+          <div class="opening-note"><span>For users</span><p>Grow money without giving up the convenience of everyday payments.</p></div>
+          <div class="opening-note"><span>For the business</span><p>Accelerate Superbank customer acquisition through OVO’s existing ecosystem.</p></div>
+        </div></section>
+        <section class="case-section reveal" id="role"><p class="section-label">02 · My role</p><div class="section-body">
+          <h2>My work connected savings, payments, and both apps</h2>
+          <ol class="responsibilities">
+            <li><div><strong>Superbank in-app experience (direct ownership)</strong><br>Designed the savings dashboard and Saku setup and management.</div></li>
+            <li><div><strong>Payments and transactions (direct ownership)</strong><br>Designed QRIS payments, transfers, and transaction history to reflect the linked balance.</div></li>
+            <li><div><strong>Cross-stream collaboration (co-creation)</strong><br>Co-created microcopy, shared design tokens, error states, and deep links with OVO.</div></li>
           </ol>
-        </section>
-
-        <section class="case-section reveal" id="context">
-          <h2>OVO Nabung connected everyday payments and savings</h2>
-          <p>OVO has a large base of people using its e-wallet for frequent transactions, while Superbank was a new entrant with low user acquisition. The initiative brought a savings product into the OVO ecosystem, offering 5% p.a. interest and a way to turn everyday payment activity into saving.</p>
-        </section>
-
-        <section class="case-section reveal" id="problem">
-          <h2>Moving money between apps added friction</h2>
-          <p>Users kept money available for daily purchases, but e-wallet balances did not earn interest. Moving savings to a separate banking app added KYC, app switching, and manual transfers. Users also found financial-yield language complex and could drop off during cross-app handoffs.</p>
-        </section>
-
-        <section class="case-section reveal" id="decisions">
-          <h2>Keep savings connected to everyday spending</h2>
-          <p><strong>Decision:</strong> Rather than send users through a separate banking journey, the initiative connected OVO discovery and onboarding to savings and payment tools inside Superbank.</p>
-          <p><strong>Why:</strong> The project source identifies app switching, manual transfers, and cross-app drop-off as friction points. The choice required careful handoffs and clear balance information across two products; post-launch feedback still showed confusion about interest and linked balances.</p>
-        </section>
-
-        <section class="case-section reveal" id="design">
-          <h2>Cross-app journeys connected OVO and Superbank</h2>
-          <p>We shaped smooth handoffs from OVO onboarding back into Superbank, consistent financial terminology across both apps, and a modular Saku experience that keeps savings organized while connected to ecosystem payments. Payment flows clarify funding sources and give users balance feedback after a transaction.</p>
-          <div class="case-gallery">
-            <figure class="case-visual"><img src="Projects/OVO Nabung by Superbank/OVO-Nabung_linkage-flow-1.png" alt="OVO Nabung handoff flow between OVO onboarding and Superbank" loading="lazy"><figcaption>Cross-app onboarding handoff</figcaption></figure>
-            <figure class="case-visual"><img src="Projects/OVO Nabung by Superbank/OVO Nabung-Co Creation.png" alt="Co-created OVO Nabung experience and app touchpoints" loading="lazy"><figcaption>Co-creating the connected experience</figcaption></figure>
-            <figure class="case-visual"><img src="Projects/OVO Nabung by Superbank/OVO Nabung - Saku Architecture.png" alt="Saku savings architecture in the Superbank app" loading="lazy"><figcaption>Organizing savings with Saku</figcaption></figure>
-            <figure class="case-visual"><img src="Projects/OVO Nabung by Superbank/OVO Nabung - Transaction.png" alt="OVO Nabung transaction and funding source screen" loading="lazy"><figcaption>Choosing a funding source</figcaption></figure>
-            <figure class="case-visual"><img src="Projects/OVO Nabung by Superbank/OVO Nabung - Transaction-1.png" alt="OVO Nabung transaction receipt and balance feedback" loading="lazy"><figcaption>Transaction receipt and balance feedback</figcaption></figure>
+        </div></section>
+        <section class="case-section reveal" id="problem"><p class="section-label">03 · The problem</p><div class="section-body">
+          <h2>People had to choose between money ready to spend and money that was growing</h2>
+          <p>Money kept in an e-wallet for daily purchases earned no interest. Moving it to a bank app meant switching apps, completing more identity checks, and making manual transfers. Each handoff created another chance to drop off.</p>
+          <blockquote class="pilot-quote"><p>How might we help people earn interest without disrupting their everyday payment habits?</p></blockquote>
+        </div></section>
+        <section class="case-section reveal" id="research"><p class="section-label">04 · Research</p><div class="section-body">
+          <h2>Concept testing showed where reassurance mattered</h2>
+          <p>Concept testing and qualitative research with 10 participants surfaced three needs that shaped onboarding and the linked-app experience.</p>
+          <div class="research-table-wrap"><table class="research-table"><thead><tr><th>What we heard</th><th>What it meant</th><th>Design response</th></tr></thead><tbody>
+            <tr><td>Users understood during onboarding that this was a Superbank product and that they might need the app.</td><td>The bank behind the product was clear.</td><td>Name Superbank in the product and onboarding.</td></tr>
+            <tr><td>Some used OVO mainly through Grab, without the OVO app, and knew upgrading also set them up with Superbank.</td><td>They could not be expected to install an app straight away.</td><td>Make going to Superbank optional after upgrading.</td></tr>
+            <tr><td>Using the same phone number and creating a PIN during onboarding eased their minds.</td><td>They knew they could log in to Superbank later.</td><td>Set up Superbank access during onboarding.</td></tr>
+          </tbody></table></div>
+        </div></section>
+        <section class="case-section reveal" id="decisions"><p class="section-label">05 · Key decisions</p><div class="section-body">
+          <h2>We kept the connected experience familiar and easy to follow</h2>
+          <article class="decision"><span class="decision-kicker">01 · Account structure</span><h3>We built on Saku instead of creating a new account page</h3>
+            <p>OVO Nabung uses Saku’s familiar balance, actions, and history patterns. The Superbank design language stays familiar, while OVO colours identify the account people signed up for. Reusing the existing structure also gave engineering a baseline that sped up development.</p>
+            <section class="comparison-tabs" data-comparison="saku-structure">
+              <div class="comparison-tablist" role="tablist" aria-label="Account structure comparison">
+                <button type="button" role="tab" id="saku-existing-tab" aria-selected="true" aria-controls="saku-existing-panel">Existing Saku</button>
+                <button type="button" role="tab" id="saku-ovo-tab" aria-selected="false" aria-controls="saku-ovo-panel">OVO Nabung</button>
+              </div>
+              <div class="comparison-panel" role="tabpanel" id="saku-existing-panel" aria-labelledby="saku-existing-tab"><div class="comparison-stage"><figure class="md-figure"><img src="Projects/OVO%20Nabung%20by%20Superbank/OVO%20Nabung%20by%20Superbank%20(Updated).assets/Saku%20Account%20Detail.svg" alt="Existing Saku account page structure"><figcaption>Existing Saku structure</figcaption></figure></div></div>
+              <div class="comparison-panel" role="tabpanel" id="saku-ovo-panel" aria-labelledby="saku-ovo-tab" hidden><div class="comparison-stage"><figure class="md-figure"><img src="Projects/OVO%20Nabung%20by%20Superbank/OVO%20Nabung%20by%20Superbank%20(Updated).assets/OVO%20Nabung%20Account%20Detail.svg" alt="OVO Nabung account page based on Saku"><figcaption>OVO Nabung account structure</figcaption></figure></div></div>
+            </section>
+            <p>The account kept the familiar balance card and history pattern. OVO Nabung focused on top-up and move-money actions, with a dedicated FAQ.</p>
+          </article>
+          <article class="decision"><span class="decision-kicker">02 · Transaction history</span><h3>We showed OVO payments in both apps</h3>
+            <p>Payments made in OVO also appear in Superbank. People can see the payment in the app where it happened and check the same merchant transaction in their linked account history.</p>
+            <section class="comparison-tabs" data-comparison="transaction-history">
+              <div class="comparison-tablist" role="tablist" aria-label="Transaction history by app">
+                <button type="button" role="tab" id="transaction-ovo-tab" aria-selected="true" aria-controls="transaction-ovo-panel">In OVO</button>
+                <button type="button" role="tab" id="transaction-superbank-tab" aria-selected="false" aria-controls="transaction-superbank-panel">In Superbank</button>
+              </div>
+              <div class="comparison-panel" role="tabpanel" id="transaction-ovo-panel" aria-labelledby="transaction-ovo-tab"><div class="comparison-stage"><figure class="md-figure"><img src="Projects/OVO%20Nabung%20by%20Superbank/OVO%20Nabung%20by%20Superbank%20(Updated).assets/Transaction%20on%20OVO-1.svg" alt="Transaction history and receipt in OVO"><figcaption>Payment history and receipt in OVO</figcaption></figure></div></div>
+              <div class="comparison-panel" role="tabpanel" id="transaction-superbank-panel" aria-labelledby="transaction-superbank-tab" hidden><div class="comparison-stage"><figure class="md-figure"><img src="Projects/OVO%20Nabung%20by%20Superbank/OVO%20Nabung%20by%20Superbank%20(Updated).assets/Transaction%20on%20Superbank.svg" alt="OVO merchant payment in Superbank history"><figcaption>The same merchant payment in Superbank</figcaption></figure></div></div>
+            </section>
+          </article>
+          <article class="decision"><span class="decision-kicker">03 · Optional app handoff</span><h3>We let people wait to use Superbank until they needed it</h3>
+            <p>After upgrading, people could continue to Superbank or stay in OVO. Their phone number and the PIN created during onboarding gave them what they needed to log in later. In concept testing, this reassured participants.</p>
+            <figure class="md-figure"><img src="Projects/OVO%20Nabung%20by%20Superbank/OVO%20Nabung%20by%20Superbank%20(Updated).assets/Success%20linkage%20page.png" alt="Successful OVO and Superbank account linkage"><figcaption>Successful account linkage and next step</figcaption></figure>
+          </article>
+        </div></section>
+        <section class="case-section reveal" id="flow"><p class="section-label">06 · The experience</p><div class="section-body">
+          <h2>From OVO upgrade to everyday payments</h2>
+          <div class="flow-grid">
+            <article class="flow-card"><h3>Upgrade from OVO</h3><p>People find OVO Nabung on the OVO home screen, review the benefits, and accept the terms. If they do not already have a Superbank account, one is created automatically.</p><figure class="md-figure"><img src="Projects/OVO%20Nabung%20by%20Superbank/OVO%20Nabung%20by%20Superbank%20(Updated).assets/OVO%20Nabung%20Upgrade%20Flow.svg" alt="OVO Nabung upgrade journey"><figcaption>OVO-to-Superbank upgrade flow</figcaption></figure><figure class="md-figure"><img src="Projects/OVO%20Nabung%20by%20Superbank/OVO%20Nabung%20by%20Superbank%20(Updated).assets/OVO%20Nabung-Co%20Creation-1.png" alt="OVO Nabung co-creation screens"><figcaption>Co-created OVO and Superbank experience</figcaption></figure></article>
+            <article class="flow-card"><h3>Pay with QRIS as before</h3><p>People scan, choose OVO Nabung as the source of funds, and enter their security code.</p><section class="comparison-tabs" data-comparison="qris-funding-source"><div class="comparison-tablist" role="tablist" aria-label="QRIS funding source by app"><button type="button" role="tab" id="qris-ovo-tab" aria-selected="true" aria-controls="qris-ovo-panel">In OVO</button><button type="button" role="tab" id="qris-superbank-tab" aria-selected="false" aria-controls="qris-superbank-panel">In Superbank</button></div><div class="comparison-panel" role="tabpanel" id="qris-ovo-panel" aria-labelledby="qris-ovo-tab"><div class="comparison-stage"><figure class="md-figure"><img src="Projects/OVO%20Nabung%20by%20Superbank/OVO%20Nabung%20by%20Superbank%20(Updated).assets/Source%20of%20funds%20-%20in%20OVO.svg" alt="Selecting OVO Nabung as a source of funds in OVO"><figcaption>Choose OVO Nabung in OVO</figcaption></figure></div></div><div class="comparison-panel" role="tabpanel" id="qris-superbank-panel" aria-labelledby="qris-superbank-tab" hidden><div class="comparison-stage"><figure class="md-figure"><img src="Projects/OVO%20Nabung%20by%20Superbank/OVO%20Nabung%20by%20Superbank%20(Updated).assets/Source%20of%20funds%20-%20in%20Superbank.svg" alt="OVO Nabung source of funds in Superbank"><figcaption>Linked source in Superbank</figcaption></figure></div></div></section></article>
+            <article class="flow-card"><h3>Track the balance in Superbank</h3><p>In Superbank, OVO Nabung uses the familiar Saku layout: balance and rate at the top, actions below, and history underneath. OVO’s colours identify it as the account people signed up for.</p><figure class="md-figure"><img src="Projects/OVO%20Nabung%20by%20Superbank/OVO%20Nabung%20by%20Superbank%20(Updated).assets/Track%20transaction%20on%20both%20app.png" alt="OVO Nabung transaction reflected in OVO and Superbank"><figcaption>Transaction reflected across both apps</figcaption></figure></article>
           </div>
-        </section>
-
-        <section class="case-section reveal" id="outcomes">
-          <h2>Business and product context reported in the project brief</h2>
-          <p>The figures below describe product adoption and ecosystem activity. The source does not isolate the contribution of individual design decisions.</p>
-          
-          <div class="stats">
-            <div class="stat">
-              <strong>+1M</strong>
-              <span>registered users after 60 days · business/product context</span>
-            </div>
-            <div class="stat">
-              <strong>60%</strong>
-              <span>users from OVO integration · business/product context</span>
-            </div>
-            <div class="stat">
-              <strong>2.3M+</strong>
-              <span>total users · business/product context</span>
-            </div>
+        </div></section>
+        <section class="case-section reveal" id="outcomes"><p class="section-label">07 · Outcomes</p><div class="section-body">
+          <h2>OVO helped Superbank scale adoption</h2>
+          <div class="outcome-grid outcome-grid--featured"><article class="outcome-card"><span class="decision-kicker">Registered users after 60 days</span><span class="stat">+1M</span><p>Reported for OVO Nabung after launch.</p></article></div>
+          <div class="outcome-grid">
+            <article class="outcome-card"><span class="decision-kicker">Users from the integration</span><span class="stat">60%</span><p>Share of users attributed to the OVO Nabung integration.</p></article>
+            <article class="outcome-card"><span class="decision-kicker">Total OVO Nabung users</span><span class="stat">2.3M+</span><p>Reported total product users.</p></article>
+            <article class="outcome-card"><span class="decision-kicker">Offline merchant transactions</span><span class="stat">3×</span><p>Growth in transactions using OVO Nabung.</p></article>
+            <article class="outcome-card"><span class="decision-kicker">On-demand service usage</span><span class="stat">2×</span><p>Increase across GrabFood, GrabBike, and GrabCar.</p></article>
           </div>
-        </section>
-
-        <section class="case-section reveal" id="reflection">
-          <h2>What cross-app feedback revealed</h2>
-          <p>Ecosystem UX depends on clear handoffs across products. Post-launch feedback still showed some users had questions about how interest and balances worked across OVO and Superbank, and about the value of linking accounts.</p>
-        </section>
+          <p>These are business and product outcomes reported in the project source; the source does not isolate the contribution of individual design decisions.</p>
+        </div></section>
+        <section class="case-section reveal" id="reflection"><p class="section-label">08 · Reflection</p><div class="section-body">
+          <h2>Connected products need clear handoffs and balance cues</h2>
+          <div class="reflection-list"><p>Ecosystem UX extends beyond one app. It depends on close coordination so people can move through the journey without losing context.</p><p>Post-launch feedback showed that users still struggled to understand how the interest rate worked and how their balance worked across the two platforms.</p><p>Some users also had concerns about the integration process and the value it offered when linking their accounts.</p></div>
+        </div></section>
       </article>
-</div>
+    </div>
+    
 
-      <!-- Case Navigation -->
+            <!-- Case Navigation -->
       <nav class="next">
         <a href="pas-cash-superbank.html">
           <small>← Previous project</small>
@@ -248,7 +318,29 @@
         el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
         el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
       });
-    </script>
+    
+      // OVO and Superbank comparison tabs
+      document.querySelectorAll('.comparison-tabs').forEach(group => {
+        const tabs = [...group.querySelectorAll('[role="tab"]')];
+        const panels = [...group.querySelectorAll('[role="tabpanel"]')];
+        tabs.forEach((tab, index) => {
+          tab.addEventListener('click', () => {
+            tabs.forEach((item, itemIndex) => {
+              const selected = itemIndex === index;
+              item.setAttribute('aria-selected', String(selected));
+              panels[itemIndex].hidden = !selected;
+            });
+          });
+          tab.addEventListener('keydown', event => {
+            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+            event.preventDefault();
+            const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+            tabs[next].focus();
+            tabs[next].click();
+          });
+        });
+      });
+</script>
   
 <script>
   (() => {
