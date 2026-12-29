@@ -94,6 +94,11 @@
     .about-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:9vw; }
     .about-copy { max-width:720px; font-size:clamp(1.3rem,2.5vw,2.35rem); line-height:1.23; letter-spacing:-.04em; }
     .about-copy p { margin:0; }
+    .about-word { color:#b8b2a8; transition:color .2s ease,text-shadow .2s ease; }
+    .about-word.is-past { color:var(--ink); }
+    .about-word.is-current { color:var(--accent); }
+    .about-word.is-future { color:#b8b2a8; }
+    html[data-theme="dark"] .about-word.is-future { color:#3b3a38; }
     .about-aside { display:grid; align-content:start; gap:30px; }
     .small-label { display:block; color:var(--muted); font: .65rem var(--mono); text-transform:uppercase; letter-spacing:.1em; margin-bottom:14px; }
     .service-list { border-top:1px solid var(--line); }
@@ -195,11 +200,11 @@
     </section>
 
     <section class="section" id="about"><div class="section-head"><h2>A little about me</h2><span class="section-num">02 / Approach</span></div>
-      <div class="about-grid"><div class="about-copy reveal"><p>I’m a product designer at Superbank, working across complex financial products and everyday experiences. I connect user needs, product rules, and technical constraints to make services clearer and easier to use.</p></div>
+      <div class="about-grid"><div class="about-copy reveal"><p>I’m a product designer at Superbank, with experience shaping digital products across financial services, consumer apps, and nonprofit work. I connect user needs with business and technical realities through research, prototyping, and collaboration, shaping product rules, flows, and interfaces and documenting the decisions along the way. Outside work, I enjoy long-distance running, brewing coffee, and tinkering with side projects.</p></div>
         <div class="about-aside"><div><span class="small-label">What I bring</span><div class="service-list">
-          <article class="service"><span>01</span><div><h3>Untangling complex rules</h3><p>Turn confusing lending rules into clear repayment options and product flows.</p></div></article>
-          <article class="service"><span>02</span><div><h3>Designing across teams and platforms</h3><p>Connect product, engineering, and partner teams across Superbank, OVO, and Grab.</p></div></article>
-          <article class="service"><span>03</span><div><h3>Design systems and documentation</h3><p>Set clear guidance for reusable components so design intent carries into build.</p></div></article>
+          <article class="service"><span>01</span><div><h3>Untangling complex rules</h3><p>Make complex ideas easier to understand and act on.</p></div></article>
+          <article class="service"><span>02</span><div><h3>Designing across teams and platforms</h3><p>Collaborate across disciplines to create cohesive experiences on every platform.</p></div></article>
+          <article class="service"><span>03</span><div><h3>Design systems and documentation</h3><p>Create reusable patterns and clear guidance that help teams work consistently.</p></div></article>
         </div></div></div>
       </div>
     </section>
@@ -233,6 +238,20 @@
       localStorage.setItem('portfolio-theme', root.dataset.theme);
       syncThemeButton();
     });
+    const aboutParagraph = document.querySelector('.about-copy p');
+    const aboutWords = [];
+    const aboutFragment = document.createDocumentFragment();
+    aboutParagraph.textContent.split(/(\s+)/).forEach(part => {
+      if (/^\s+$/.test(part)) aboutFragment.append(document.createTextNode(part));
+      else if (part) {
+        const word = document.createElement('span');
+        word.className = 'about-word';
+        word.textContent = part;
+        aboutWords.push(word);
+        aboutFragment.append(word);
+      }
+    });
+    aboutParagraph.replaceChildren(aboutFragment);
     const reveals = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add('visible'); reveals.unobserve(entry.target); }
     }), { threshold:.12 });
@@ -257,6 +276,17 @@
         heroName.style.filter = `blur(${(heroProgress * 7).toFixed(2)}px)`;
         heroName.style.transform = `translateY(${(-heroProgress * 54).toFixed(1)}px)`;
       }
+      const focusY = innerHeight * .56;
+      const activeWord = aboutWords.reduce((closest, word, index) => {
+        const rect = word.getBoundingClientRect();
+        const distance = Math.abs(rect.top + rect.height * .5 - focusY);
+        return !closest || distance < closest.distance ? {index, distance} : closest;
+      }, null)?.index ?? -1;
+      aboutWords.forEach((word, index) => {
+        word.classList.toggle('is-past', index < activeWord);
+        word.classList.toggle('is-current', index === activeWord);
+        word.classList.toggle('is-future', index > activeWord);
+      });
       if (reducedMotion.matches || innerWidth <= 760) {
         projectCards.forEach(card => ['--py','--pz','--rx','--ps'].forEach(property => card.style.removeProperty(property)));
         return;
