@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The story, experience, and creative toolkit of Naufal Rifqi — product designer, builder, and endurance runner.">
+  <meta name="theme-color" content="#f1ede6">
+  <title>About — Naufal Rifqi | opaloompa.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper:#f1ede6; --ink:#151413; --muted:#77736e; --line:rgba(21,20,19,.17); --accent:#c8401a; --card:#f8f6f1; --nav:rgba(241,237,230,.84); --mono:'DM Mono',monospace; --sans:'DM Sans',Arial,sans-serif; color-scheme:light; }
+    html[data-theme="dark"] { --paper:#141210; --ink:#f0ede6; --muted:#9a9690; --line:rgba(240,237,230,.14); --accent:#D9FF4A; --card:#1e1c19; --nav:rgba(20,18,16,.86); color-scheme:dark; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:400 16px/1.55 var(--sans); transition:background .3s,color .3s; }
+    a { color:inherit; }
+    button { color:inherit; font:inherit; }
+    a:focus-visible,button:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+    .topbar { position:sticky; top:0; z-index:20; height:68px; display:flex; align-items:center; border-bottom:1px solid var(--line); background:var(--nav); backdrop-filter:blur(14px); }
+    .nav { width:min(1440px,calc(100% - 64px)); margin:auto; display:flex; justify-content:space-between; align-items:center; gap:24px; }
+    .brand { text-decoration:none; font-weight:700; letter-spacing:-.07em; font-size:1.1rem; }
+    .brand span { color:var(--accent); }
+    .nav-right,.navlinks { display:flex; align-items:center; }
+    .nav-right { gap:clamp(16px,3vw,42px); }
+    .navlinks { gap:clamp(14px,2.5vw,36px); }
+    .navlinks a { color:var(--muted); text-decoration:none; font-size:.78rem; transition:color .2s; }
+    .navlinks a:hover,.navlinks a[aria-current="page"] { color:var(--ink); }
+    .navlinks a[aria-current="page"] { text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:7px; }
+    .theme { display:inline-flex; align-items:center; justify-content:space-between; gap:4px; width:84px; height:44px; padding:4px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; cursor:pointer; font:inherit; box-shadow:0 5px 14px rgba(35,32,27,.08); transition:background-color .3s ease,border-color .3s ease,box-shadow .3s ease; }
+    .theme-emoji { display:grid; place-items:center; width:34px; height:34px; line-height:1; border-radius:50%; transition:background-color .25s ease,color .25s ease,transform .25s ease; }
+    html[data-theme="light"] .theme .icon-sun,html[data-theme="dark"] .theme .icon-moon { background:var(--ink); color:var(--paper); }
+    .theme:hover .theme-emoji { transform:scale(1.06); }
+    .theme:active .theme-emoji { transform:scale(.94); }
+    main { width:min(1120px,calc(100% - 64px)); margin:auto; }
+    .about-controls { position:sticky; top:68px; z-index:19; padding:0 0 8px; background:var(--paper); border-bottom:1px solid var(--line); }
+    .intro { max-width:900px; margin:0 auto; padding:20px 0 8px; }
+    .eyebrow,.section-index,.meta { color:var(--muted); font: .66rem/1.4 var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+    .eyebrow { margin:0 0 10px; }
+    .portrait-block { display:flex; align-items:center; gap:14px; margin-top:10px; }
+    .portrait { display:block; width:68px; height:68px; flex:0 0 68px; border-radius:16px; border:1px solid var(--line); object-fit:cover; object-position:center 31%; }
+    .portrait-caption { color:var(--muted); font: .59rem/1.55 var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+    .tab-area { width:100%; max-width:900px; display:flex; justify-content:flex-start; margin:24px auto 18px; }
+    .tab-pill { position:relative; display:grid; grid-template-columns:1fr 1fr; padding:4px; border:1px solid var(--line); border-radius:999px; background:color-mix(in srgb,var(--ink) 6%,var(--paper)); }
+    .tab-indicator { position:absolute; z-index:0; top:4px; bottom:4px; left:4px; width:calc(50% - 4px); border:1px solid color-mix(in srgb,var(--ink) 7%,transparent); border-radius:999px; background:var(--card); box-shadow:0 2px 6px rgba(0,0,0,.08); transition:transform .28s cubic-bezier(.22,1,.36,1); }
+    .tab-pill[data-active="professional"] .tab-indicator { transform:translateX(100%); }
+    .tab { position:relative; z-index:1; min-width:145px; padding:10px 18px; border:0; border-radius:999px; background:transparent; color:var(--muted); font-size:.8rem; cursor:pointer; }
+    .tab[aria-selected="true"] { color:var(--ink); }
+    .panel { max-width:900px; margin:0 auto; padding-top:clamp(30px,4vw,48px); padding-bottom:clamp(75px,10vw,130px); animation:panelIn .3s cubic-bezier(.22,1,.36,1); }
+    .panel[hidden] { display:none; }
+    @keyframes panelIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+    .panel-heading { display:flex; justify-content:space-between; align-items:baseline; gap:20px; margin:0 0 34px; padding-bottom:17px; border-bottom:1px solid var(--line); }
+    .panel-heading h2 { max-width:740px; margin:0; font-size:clamp(2.3rem,5.6vw,4.7rem); font-weight:500; letter-spacing:-.065em; line-height:.98; }
+    .story-subtitle { margin:13px 0 0; color:var(--muted); font-size:clamp(1rem,1.8vw,1.25rem); line-height:1.45; }
+    .story { max-width:720px; }
+    .story p { margin:0 0 23px; color:color-mix(in srgb,var(--ink) 86%,var(--muted)); font-size:clamp(1rem,1.4vw,1.13rem); line-height:1.85; }
+    .story strong { color:var(--ink); font-weight:600; }
+    .story blockquote { margin:33px 0 0; padding:20px 23px; border-left:2px solid var(--accent); background:color-mix(in srgb,var(--accent) 8%,var(--paper)); font-size:1.02rem; line-height:1.7; }
+    .professional-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(38px,7vw,84px); }
+    .summary-section { min-width:0; }
+    .summary-section h3 { margin:0 0 20px; font-size:1.05rem; font-weight:600; letter-spacing:-.02em; }
+    .resume-link { display:inline-flex; align-items:center; gap:12px; margin:0 0 28px; padding:9px 13px; border:1px solid var(--line); border-radius:4px; color:var(--ink); font-size:.72rem; text-decoration:none; transition:border-color .2s,color .2s,transform .2s; }
+    .resume-link:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-1px); }
+    .resume-link span { color:var(--accent); }
+    .experience-list { border-top:1px solid var(--line); }
+    .experience { display:grid; grid-template-columns:105px minmax(0,1fr); gap:13px; padding:16px 0; border-bottom:1px solid var(--line); }
+    .experience time { color:var(--muted); font: .62rem/1.55 var(--mono); white-space:nowrap; }
+    .experience h4 { margin:0; font-size:.95rem; font-weight:600; line-height:1.35; }
+    .experience p { margin:5px 0 0; color:var(--muted); font-size:.78rem; line-height:1.55; }
+    .tools { border-top:1px solid var(--line); }
+    .tool { min-height:53px; display:grid; grid-template-columns:24px 1fr; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); }
+    .tool img { width:22px; height:22px; object-fit:contain; }
+    .tool span { font-size:.82rem; line-height:1.3; }
+    .recognition-section,.social-section { grid-column:1/-1; margin-top:6px; padding-top:24px; border-top:1px solid var(--line); }
+    .recognition-card { display:grid; gap:12px; max-width:760px; padding:22px 24px; border:1px solid var(--line); border-radius:12px; background:var(--card); text-decoration:none; transition:border-color .2s,transform .2s; }
+    .recognition-card:hover { border-color:var(--accent); transform:translateY(-2px); }
+    .recognition-meta { display:flex; justify-content:space-between; gap:16px; color:var(--muted); font:.62rem var(--mono); letter-spacing:.06em; text-transform:uppercase; }
+    .recognition-card h4 { margin:0; max-width:650px; font-size:clamp(1rem,2vw,1.3rem); line-height:1.35; }
+    .recognition-card p { margin:0; max-width:650px; color:var(--muted); font-size:.84rem; }
+    .recognition-cta { color:var(--accent); font-size:.75rem; }
+    .about-contact { --contact-ink:#fff; display:grid; grid-template-columns:1.1fr .9fr; gap:30px; align-items:end; margin:0 auto clamp(75px,10vw,130px); padding:clamp(28px,6vw,72px); border:1px solid var(--line); border-radius:clamp(18px,3vw,36px); background:var(--accent); color:var(--contact-ink); box-shadow:0 32px 100px rgba(16,14,12,.12); }
+    html[data-theme="dark"] .about-contact { --contact-ink:#151413; }
+    .about-contact .section-index { color:var(--contact-ink); }
+    .about-contact h2 { margin:10px 0 0; max-width:700px; font-size:clamp(2.5rem,7vw,6rem); font-weight:500; letter-spacing:-.065em; line-height:.95; }
+    .about-contact-side { display:grid; gap:18px; justify-items:start; }
+    .about-contact-side p { margin:0; max-width:380px; color:color-mix(in srgb,var(--contact-ink) 78%,transparent); }
+    .about-contact-side a { color:var(--contact-ink); text-decoration:none; }
+    .about-socials { display:flex; flex-wrap:wrap; gap:12px 20px; margin-top:2px; }
+    .about-socials a { font-size:.8rem; opacity:.82; transition:opacity .2s; }
+    .about-socials a:hover { opacity:1; }
+    .about-contact-side .email-link { font-size:clamp(1.15rem,2vw,1.7rem); border-bottom:1px solid var(--contact-ink); padding-bottom:4px; }
+
+    .social-links { display:flex; flex-wrap:wrap; gap:12px; }
+    .social-link { display:inline-flex; align-items:center; gap:22px; padding:13px 16px; border:1px solid var(--line); border-radius:4px; text-decoration:none; font-size:.8rem; transition:border-color .2s,color .2s,transform .2s; }
+    .social-link:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
+    .social-link span { color:var(--accent); }
+    footer { width:min(1440px,calc(100% - 64px)); margin:auto; padding:20px 0 30px; border-top:1px solid var(--line); color:var(--muted); display:flex; justify-content:space-between; gap:16px; font: .63rem var(--mono); letter-spacing:.07em; text-transform:uppercase; }
+    @media(max-width:760px) {
+      .topbar { height:62px; }.nav,main,footer { width:calc(100% - 36px); }.nav-right { gap:13px; }.navlinks { gap:13px; }.navlinks a { font-size:.69rem; }.theme { width:62px; height:34px; }.theme span { width:24px; height:24px; font-size:.72rem; }
+      .about-controls { top:62px; }.intro { padding:14px 0 8px; }.portrait { width:68px; height:68px; }
+      .tab-area { justify-content:flex-start; margin-top:20px; margin-bottom:16px; }.tab-pill { width:100%; }.tab { min-width:0; padding:10px 8px; font-size:clamp(.68rem,3.2vw,.75rem); white-space:nowrap; }
+      .panel-heading { align-items:flex-start; flex-direction:column; gap:9px; }.panel-heading h2 { max-width:100%; font-size:clamp(1.85rem,7.2vw,2.7rem); line-height:1.02; overflow-wrap:break-word; }.professional-grid { grid-template-columns:1fr; gap:42px; }.social-section,.recognition-section { grid-column:auto; margin-top:0; }.about-contact { grid-template-columns:1fr; gap:28px; }.experience { grid-template-columns:98px 1fr; }
+      footer { flex-direction:column; }
+    }
+    @media(max-width:420px) { .nav,main,footer { width:calc(100% - 28px); }.navlinks { gap:9px; }.navlinks a { font-size:.63rem; }.nav-right { gap:8px; }.tab { padding-inline:5px; font-size:.67rem; }.theme { width:54px; }.experience { grid-template-columns:1fr; gap:3px; }.tools { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+  </style>
+<link rel="stylesheet" href="site-footer-clocks.css">
+<link rel="stylesheet" href="site-nav-font.css">
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="index.html#top" aria-label="Naufal Rifqi home">Naufal<span>.</span></a>
+    <div class="nav-right"><div class="navlinks"><a href="index.html#top">Home</a><a aria-current="page" href="about.html">About</a><a href="Works.html">Work</a></div><button class="theme" id="themeToggle" type="button" aria-label="Switch to dark theme"><span class="theme-emoji icon-sun" aria-hidden="true">🌖</span><span class="theme-emoji icon-moon" aria-hidden="true">🌘</span></button></div>
+  </nav></header>
+  <main>
+    <div class="about-controls">
+    <section class="intro" aria-label="About Naufal Rifqi">
+      <p class="eyebrow">About / The story</p>
+      <div class="portrait-block"><img class="portrait" src="assets/naufal-portrait.jpeg" width="68" height="68" alt="Portrait of Naufal Rifqi"><span class="portrait-caption">Product designer<br>Runner by dawn</span></div>
+    </section>
+    <div class="tab-area"><div class="tab-pill" id="tabSwitcher" data-active="personal" role="tablist" aria-label="About page sections"><span class="tab-indicator" aria-hidden="true"></span><button class="tab" id="tabPersonal" type="button" role="tab" aria-selected="true" aria-controls="personalPanel" tabindex="0">Personal story</button><button class="tab" id="tabProfessional" type="button" role="tab" aria-selected="false" aria-controls="professionalPanel" tabindex="-1">Professional summary</button></div></div>
+    </div>
+    <section class="panel" id="personalPanel" role="tabpanel" aria-labelledby="tabPersonal">
+      <div class="panel-heading"><div><h2>Curious kid 👀. Builder of things 🎨. Endurance runner 🏃‍♂️⛰️.</h2><p class="story-subtitle">(And yes, the Oompa Loompa name makes sense in a second.)</p></div><span class="section-index">A winding path</span></div>
+      <article class="story">
+        <p>I grew up in a family where dinner-table conversations revolved around math, numbers, and medicine—no one really understood what <strong>“design”</strong> meant. Meanwhile, I was the kid taking things apart to see how they worked, fascinated by how ideas got made.</p>
+        <p>That curiosity led me to graphic design at agencies and startups. One day, a boss asked me a simple question: <strong><em>“Where do you want to focus?”</em></strong> I pointed to UI/UX, and I’ve been hooked ever since. With guidance from an early startup mentor, and working alongside engineers, PMs, and clients, I fell in love with the messy, rewarding craft of turning wild ideas into live products.</p>
+        <p>Then life took a turn: my mom asked me to resign and help run the family business. I stepped in and, by 2019, was running specialty coffee shops. They survived COVID, giving me the confidence to bet on myself, launch <strong>@simplewave.creatives</strong>, and build on my own terms. Around then, friends started calling me the guy who could somehow do it all—the Oompa Loompa behind the scenes. The nickname stuck (<strong>opaloompa</strong>).</p>
+        <p>Eventually, another turn brought me to <strong>Superbank</strong>, where I’ve had the chance to grow alongside some of the sharpest minds in fintech. As AI began colliding with design like an Avengers multiverse crossover, I leaned in—evolving our design system documentation, interaction breakdowns, and handoff workflows to help cross-functional teams ideate faster and use AI effectively in the real world.</p>
+        <p>Away from Figma, I’m an endurance athlete at heart, splitting my mornings between road cycling and long-distance running.</p>
+        <blockquote>To me, design and endurance sports have a lot in common: you build your aerobic base one quiet session at a time, stay disciplined through the hard miles, and keep your eyes on a big horizon. One day, I’ll be standing on the biggest stage at <strong>UTMB</strong>.</blockquote>
+      </article>
+    </section>
+    <section class="panel" id="professionalPanel" role="tabpanel" aria-labelledby="tabProfessional" hidden>
+      <div class="panel-heading"><h2>Professional summary</h2><span class="section-index">Experience / Toolkit / Links</span></div>
+      <a class="resume-link" href="https://drive.google.com/file/d/1vULVQPUTzfPLbJu63I_rOZVmQY5wFvCu/view?usp=sharing" target="_blank" rel="noopener noreferrer">View résumé <span aria-hidden="true">↗</span></a>
+      <div class="professional-grid">
+        <section class="summary-section" aria-labelledby="experienceHeading"><h3 id="experienceHeading">Experience</h3><div class="experience-list">
+          <article class="experience"><time>2022 – Present</time><div><h4>Product Designer</h4><p>Superbank · Digital banking, savings, credit, and account management</p></div></article>
+          <article class="experience"><time>2021 – 2022</time><div><h4>Senior Graphic Designer</h4><p>Detego Indonesia · Brand and multi-channel creative</p></div></article>
+          <article class="experience"><time>2020 – 2021</time><div><h4>Product Designer (UI)</h4><p>Rocktokom Consulting · Product discovery, UI specs, libraries, and handoff</p></div></article>
+          <article class="experience"><time>2018 – 2021</time><div><h4>Creative Director &amp; Graphic Designer</h4><p>Rocktokom Consulting · Brand identity, guidelines, and digital campaigns</p></div></article>
+        </div></section>
+        <section class="summary-section" aria-labelledby="toolsHeading"><h3 id="toolsHeading">Tools I use</h3><div class="tools" aria-label="Design and development tools">
+          <div class="tool"><img src="assets/Tools%20Icon/Figma%20Icons%20-%20Hover%20Active.svg" alt=""><span>Figma</span></div>
+          <div class="tool"><img src="assets/Tools%20Icon/Framer%20Icons%20-%20Hover%20Active.svg" alt=""><span>Framer</span></div>
+          <div class="tool"><img src="assets/Tools%20Icon/Rive%20Icons%20-%20Hover%20Active.svg" alt=""><span>Rive</span></div>
+          <div class="tool"><img src="assets/Tools%20Icon/Claude%20Icons%20-%20Hover%20Active.svg" alt=""><span>Claude</span></div>
+          <div class="tool"><img src="assets/Tools%20Icon/Codex%20Icons%20-%20Hover%20Active.svg" alt=""><span>Codex</span></div>
+          <div class="tool"><img src="assets/Tools%20Icon/Github%20Icons%20-%20Hover%20Active.svg" alt=""><span>GitHub</span></div>
+          <div class="tool"><img src="assets/Tools%20Icon/Jira%20Icons%20-%20Hover%20Active.svg" alt=""><span>Jira</span></div>
+          <div class="tool"><img src="assets/Tools%20Icon/Adobe%20Icons%20-%20Hover%20Active.svg" alt=""><span>Adobe Creative Suite</span></div>
+          <div class="tool"><img src="assets/Tools%20Icon/Notion%20Icons%20-%20Hover%20Active.svg" alt=""><span>Notion</span></div>
+        </div></section>
+        <section class="summary-section recognition-section" aria-labelledby="recognitionHeading"><h3 id="recognitionHeading">Recognition</h3><a class="recognition-card" href="https://www.superbank.id/berita/ajak-nasabah-bangun-kebiasaan-nabung-superbank-sabet-idx-channel-anugerah-inovasi-indonesia-2024" target="_blank" rel="noopener noreferrer"><div class="recognition-meta"><span>Superbank · Team recognition</span><time datetime="2024-12-30">30 Dec 2024</time></div><h4>Ajak Nasabah Bangun Kebiasaan Nabung, Superbank Sabet IDX Channel Anugerah Inovasi Indonesia 2024</h4><p>Superbank’s initiative to help customers build a habit of saving received the IDX Channel Anugerah Inovasi Indonesia 2024.</p><span class="recognition-cta">Read the news ↗</span></a></section>
+      </div>
+    </section>
+    <section class="about-contact" aria-labelledby="contactHeading"><div><span class="section-index">06 / Get in touch</span><h2 id="contactHeading">Let’s make something meaningful.</h2></div><div class="about-contact-side"><p>Have a project or an opportunity in mind? I’d be glad to hear from you.</p><a class="email-link" href="mailto:nrifqi@gmail.com">nrifqi@gmail.com ↗</a><div class="about-socials"><a href="https://www.linkedin.com/in/opaloompa/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://www.instagram.com/opaloompa/" target="_blank" rel="noopener noreferrer">Instagram · @opaloompa ↗</a></div></div></section>
+  </main>
+  <footer><span>© <span id="year"></span> Naufal Rifqi</span></footer>
+  <script>
+    const root=document.documentElement;const themeToggle=document.getElementById('themeToggle');const savedTheme=localStorage.getItem('portfolio-theme');if(savedTheme==='dark'||savedTheme==='light')root.dataset.theme=savedTheme;
+    function updateThemeLabel(){themeToggle.setAttribute('aria-label',root.dataset.theme==='dark'?'Switch to light theme':'Switch to dark theme')};updateThemeLabel();themeToggle.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('portfolio-theme',root.dataset.theme);updateThemeLabel()});
+    const switcher=document.getElementById('tabSwitcher');const tabs=[document.getElementById('tabPersonal'),document.getElementById('tabProfessional')];const panels=[document.getElementById('personalPanel'),document.getElementById('professionalPanel')];
+    function activateTab(tab){const index=tabs.indexOf(tab);switcher.dataset.active=index===0?'personal':'professional';tabs.forEach((item,i)=>{item.setAttribute('aria-selected',String(i===index));item.tabIndex=i===index?0:-1});panels.forEach((panel,i)=>{panel.hidden=i!==index;if(i===index){panel.classList.remove('panel-in');void panel.offsetWidth;panel.classList.add('panel-in')}})}
+    tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activateTab(tab));tab.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();const next=tabs[(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];activateTab(next);next.focus()}})});
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+<script src="site-footer-clocks.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+(() => {
+  const footer = document.querySelector('footer, .footer');
+  if (!footer) return;
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+  if (footer.querySelector('.footer-clocks')) return;
+  const clocks = document.createElement('div');
+  clocks.className = 'footer-clocks';
+  clocks.setAttribute('aria-label', 'Local times');
+  clocks.innerHTML = '<div class="footer-clock"><span class="footer-clock-label">Your Location · <span data-visitor-location>Local time</span></span><time data-visitor-time aria-label="Visitor local time">--:--:--</time></div><div class="footer-clock"><span class="footer-clock-label">My Location · Jakarta</span><time data-jakarta-time aria-label="Time in Jakarta">--:--:--</time></div>';
+  const last = footer.lastElementChild;
+  if (last && last.tagName === 'A') footer.insertBefore(clocks, last);
+  else if (footer.children.length > 1) footer.insertBefore(clocks, footer.children[1]);
+  else footer.append(clocks);
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  const city = zone.includes('/') ? zone.split('/').pop().replaceAll('_', ' ') : zone;
+  clocks.querySelector('[data-visitor-location]').textContent = city;
+  const local = new Intl.DateTimeFormat(undefined, {hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:zone});
+  const jakarta = new Intl.DateTimeFormat('en-GB', {hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:'Asia/Jakarta'});
+  const tick = () => { const now = new Date(); clocks.querySelector('[data-visitor-time]').textContent = local.format(now); clocks.querySelector('[data-jakarta-time]').textContent = jakarta.format(now); };
+  tick(); setInterval(tick, 1000);
+})();

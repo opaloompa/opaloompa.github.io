@@ -1,0 +1,21 @@
+.navlinks a {
+  position: relative;
+  font-family: 'DM Sans', Arial, sans-serif !important;
+  font-size: .78rem !important;
+  font-weight: 500 !important;
+  line-height: 1.2;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.navlinks a[aria-current="page"] {
+  color: var(--ink) !important;
+}
+.navlinks a[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -.42rem;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+}

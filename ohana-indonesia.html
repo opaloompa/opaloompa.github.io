@@ -20,20 +20,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="portfolio.css?v=title-tracking-6">
+<link rel="stylesheet" href="site-footer-clocks.css">
+<link rel="stylesheet" href="site-nav-font.css">
 </head>
 <body>
   <header class="topbar">
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="logo" href="index.html">Naufal<b>.</b></a>
       <div class="navlinks">
-        <a href="index.html#about">About</a><a href="Works.html">Work</a><a href="index.html#contact">Contact</a>
-        <button class="theme" id="themeToggle" type="button" aria-label="Switch to dark theme"><span class="theme-emoji icon-sun" aria-hidden="true">🌖</span><span class="theme-emoji icon-moon" aria-hidden="true">🌘</span></button>
+        
+        <a href="index.html#top">Home</a><a href="about.html">About</a><a aria-current="page" href="Works.html">Work</a><button class="theme" id="themeToggle" type="button" aria-label="Switch to dark theme"><span class="theme-emoji icon-sun" aria-hidden="true">🌖</span><span class="theme-emoji icon-moon" aria-hidden="true">🌘</span></button>
         <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </nav>
   </header>
   <div class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
-    <a href="index.html#about">About</a><a href="Works.html">Work</a><a href="index.html#contact">Contact</a>
+    <a href="Works.html">Work</a><a href="about.html">About</a>
   </div>
 
   <main class="wrap case-page">
@@ -195,5 +197,6 @@
   })();
 </script>
 <script src="image-zoom.js?v=spacing-prompt-5" defer></script>
+<script src="site-footer-clocks.js"></script>
 </body>
 </html>
